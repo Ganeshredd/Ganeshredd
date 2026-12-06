@@ -2,31 +2,39 @@
  "followers": 3,
  "repos": 8,
  "stars": 28,
- "total": 80,
- "commits": 80,
- "prs": 0,
+ "total": 84,
+ "commits": 77,
+ "prs": 1,
  "issues": 0,
- "newrepos": 3,
+ "newrepos": 6,
  "langs": {
-  "HTML": [
-   180000,
-   "#e34c26"
-  ],
-  "JavaScript": [
-   120000,
-   "#f1e05a"
-  ],
   "PowerShell": [
-   60000,
+   17992,
    "#012456"
   ],
-  "Python": [
-   30000,
-   "#3572A5"
+  "HTML": [
+   321973,
+   "#e34c26"
   ],
   "CSS": [
-   12000,
+   4240,
    "#663399"
+  ],
+  "Python": [
+   33248,
+   "#3572A5"
+  ],
+  "Batchfile": [
+   1273,
+   "#C1F12E"
+  ],
+  "JavaScript": [
+   122696,
+   "#f1e05a"
+  ],
+  "Procfile": [
+   20,
+   "#3B2F63"
   ]
  },
  "days": [
@@ -1488,7 +1496,7 @@
   ],
   [
    "2026-12-06",
-   43
+   47
   ]
  ],
  "updated": "2026-12-06"
