@@ -1,51 +1,53 @@
-<a href="https://ganeshredd.github.io/ganesh_portfolio/">
-  <img src="assets/hero.svg" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher · Doctoral Student"/>
-</a>
-
 <p align="center">
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="assets/btn-portfolio.svg" height="56" alt="Portfolio"/></a>
-  <a href="https://www.linkedin.com/in/ganesh-reddy34/"><img src="assets/btn-linkedin.svg" height="56" alt="LinkedIn"/></a>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venkataganeshreddyannapureddy@gmail.com"><img src="assets/btn-email.svg" height="56" alt="Email"/></a>
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/Venkataganesh_Reddy_Resume.pdf"><img src="assets/btn-resume.svg" height="56" alt="Resume"/></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/01-header.svg" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
 </p>
 
-<img src="assets/title-about.svg" width="100%" alt="01 About"/>
-<img src="assets/about.svg" width="100%" alt="About Ganesh"/>
-
-<img src="assets/title-work.svg" width="100%" alt="02 Featured work"/>
-
-<a href="https://ganeshredd.github.io/ganesh_portfolio/#projects"><img src="assets/project-civic311.svg" width="100%" alt="Civic311 — verifying 20,662 government records"/></a>
-
-<a href="https://ganeshredd.github.io/ganesh_portfolio/#experience"><img src="assets/project-threat.svg" width="100%" alt="Threat hunting and response"/></a>
-
-<a href="https://ganeshredd.github.io/ganesh_portfolio/#experience"><img src="assets/project-vuln.svg" width="100%" alt="Vulnerability management: scan, validate, remediate"/></a>
-
-<a href="https://ganeshredd.github.io/ganesh_portfolio/#experience"><img src="assets/project-audit.svg" width="100%" alt="Audit automation: 95% less manual work"/></a>
-
 <p align="center">
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/#projects"><img src="assets/btn-details.svg" height="56" alt="Read more on the portfolio"/></a>
+  <img src="https://komarev.com/ghpvc/?username=Ganeshredd&label=PROFILE%20VIEWS&color=FF2D3D&style=flat-square" alt="Profile views" />
 </p>
 
-<img src="assets/title-toolkit.svg" width="100%" alt="03 Toolkit"/>
-<img src="assets/toolkit.svg" width="100%" alt="Toolkit"/>
-
-<img src="assets/title-impact.svg" width="100%" alt="04 Impact"/>
-
-<img src="assets/impact.svg" width="100%" alt="Impact: 20,662 records verified, 95% less manual audit work, 4 security engagements, 3 industries"/>
-
-<img src="assets/title-certs.svg" width="100%" alt="05 Credentials"/>
-<img src="assets/certs.svg" width="100%" alt="Certifications and education"/>
-
-<img src="assets/title-connect.svg" width="100%" alt="06 Connect"/>
-
 <p align="center">
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venkataganeshreddyannapureddy@gmail.com"><img src="assets/btn-email.svg" height="56" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/ganesh-reddy34/"><img src="assets/btn-linkedin.svg" height="56" alt="LinkedIn"/></a>
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="assets/btn-portfolio.svg" height="56" alt="Portfolio"/></a>
-  <a href="https://ganeshredd.github.io"><img src="assets/btn-website.svg" height="56" alt="Website"/></a>
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/Venkataganesh_Reddy_Resume.pdf"><img src="assets/btn-resume.svg" height="56" alt="Resume"/></a>
+  <img src="./profile/cards/02-about.svg" width="100%" alt="About me, as a chat" />
 </p>
 
-<a href="https://ganeshredd.github.io/ganesh_portfolio/">
-  <img src="assets/footer.svg" width="100%" alt="Ganesh — find what's wrong, prove it with evidence"/>
-</a>
+<p align="center">
+  <img src="./profile/cards/03-stack.svg" width="100%" alt="Security toolkit" />
+</p>
+
+<p align="center">
+  <img src="./profile/cards/04-stats.svg" width="49%" alt="GitHub stats" />
+  <img src="./profile/cards/04-languages.svg" width="49%" alt="Most used languages" />
+</p>
+
+<p align="center">
+  <img src="./profile/cards/05-streak.svg" width="100%" alt="Contribution streak" />
+</p>
+
+<p align="center">
+  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Contribution radar" />
+</p>
+
+<p align="center">
+  <img src="./profile/cards/07-activity.svg" width="100%" alt="Activity, last 60 days" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Ganeshredd/civic311"><img src="./profile/cards/08-repo-1.svg" width="49%" alt="civic311" /></a>
+  <a href="https://github.com/Ganeshredd/clearpath-jobs"><img src="./profile/cards/08-repo-2.svg" width="49%" alt="clearpath-jobs" /></a>
+  <a href="https://github.com/Ganeshredd/ganesh_portfolio"><img src="./profile/cards/08-repo-3.svg" width="49%" alt="ganesh_portfolio" /></a>
+  <a href="https://github.com/Ganeshredd/flaskApp"><img src="./profile/cards/08-repo-4.svg" width="49%" alt="flaskApp" /></a>
+</p>
+
+<p align="center">
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venkataganeshreddyannapureddy@gmail.com"><img src="./profile/cards/09-link-1-email.svg" width="18.5%" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/ganesh-reddy34/"><img src="./profile/cards/09-link-2-linkedin.svg" width="18.5%" alt="LinkedIn" /></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/09-link-3-portfolio.svg" width="18.5%" alt="Portfolio" /></a>
+  <a href="https://github.com/Ganeshredd"><img src="./profile/cards/09-link-4-github.svg" width="18.5%" alt="GitHub" /></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/resume.html"><img src="./profile/cards/09-link-5-resume.svg" width="18.5%" alt="Resume" /></a>
+</p>
+
+<p align="center">
+  <img src="./profile/cards/10-footer.svg" width="100%" alt="Find what's wrong. Prove it with evidence." />
+</p>
+
+<!-- Every card is an animated SVG drawn by profile/render.py and refreshed daily by .github/workflows/profile-cards.yml -->
