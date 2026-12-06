@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/01-header.svg?v=4a9c0abd" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/01-header.svg?v=4b4ad570" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Ganeshredd&label=PROFILE%20VIEWS&color=FF2D3D&style=flat-square" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=Ganeshredd&label=PROFILE%20VIEWS&color=8B5CF6&style=flat-square" alt="Profile views" />
 </p>
 
 <p align="center">
@@ -15,12 +15,16 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/04-stats.svg?v=b2442c1a" width="49%" alt="GitHub stats" />
+  <img src="./profile/cards/04-stats.svg?v=73f5adb2" width="49%" alt="GitHub stats" />
   <img src="./profile/cards/04-languages.svg?v=66eb25be" width="49%" alt="Most used languages" />
 </p>
 
 <p align="center">
   <img src="./profile/cards/05-impact.svg?v=6f4ed1cf" width="100%" alt="Impact: 20,662 records verified, 95% less manual audit work, 4 security engagements, 36 inconsistencies flagged" />
+</p>
+
+<p align="center">
+  <img src="./profile/cards/06-recent.svg?v=52de5538" width="100%" alt="Recently shipped: my most recently updated repositories" />
 </p>
 
 <p align="center">
