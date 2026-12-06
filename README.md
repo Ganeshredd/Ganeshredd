@@ -20,15 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/05-streak.svg" width="100%" alt="Contribution streak" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/06-contributions.svg" width="100%" alt="Contribution radar" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/07-activity.svg" width="100%" alt="Activity, last 60 days" />
+  <img src="./profile/cards/05-impact.svg" width="100%" alt="Impact: 20,662 records verified, 95% less manual audit work, 4 security engagements, 36 inconsistencies flagged" />
 </p>
 
 <p align="center">
