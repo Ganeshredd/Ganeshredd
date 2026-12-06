@@ -4,6 +4,9 @@
 
 I find what's wrong in systems and prove it with evidence. I've done two years of contract work in financial services, healthcare and enterprise IT, and I'm now building **Civic311**, a tool that tests whether government records match the evidence behind them.
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ganesh--reddy34-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ganesh-reddy34/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-ganesh__portfolio-E7192D?style=flat-square)](https://ganeshredd.github.io/ganesh_portfolio/)
+
 ![CompTIA CySA+](https://img.shields.io/badge/CompTIA-CySA%2B-C8202F?style=flat-square)
 ![AWS Certified Developer](https://img.shields.io/badge/AWS-Certified%20Developer%20Associate-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white)
 ![M.S. Cybersecurity](https://img.shields.io/badge/M.S.-Cybersecurity%2C%20USF-006747?style=flat-square)
@@ -60,6 +63,6 @@ A Python verification engine that checks whether municipal 311 service requests 
 
 ### 📫 Contact
 
-📧 venkataganeshreddyannapureddy@gmail.com · 🌐 [ganeshredd.github.io](https://ganeshredd.github.io) · 📍 Tampa, FL · Open to relocation
+📧 venkataganeshreddyannapureddy@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/ganesh-reddy34/) · 🌐 [ganeshredd.github.io](https://ganeshredd.github.io) · 📍 Tampa, FL · Open to relocation
 
 💼 Looking for roles in **vulnerability management, security operations and security engineering**.
