@@ -1,68 +1,54 @@
-# Hi, I'm Venkataganesh Reddy Annapureddy 👋
+<a href="https://ganeshredd.github.io/ganesh_portfolio/">
+  <img src="assets/hero.svg" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher · Doctoral Student"/>
+</a>
 
-**Cybersecurity engineer · vulnerability management · security operations**
+<p align="center">
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="assets/btn-portfolio.svg" height="56" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/ganesh-reddy34/"><img src="assets/btn-linkedin.svg" height="56" alt="LinkedIn"/></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venkataganeshreddyannapureddy@gmail.com"><img src="assets/btn-email.svg" height="56" alt="Email"/></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/Venkataganesh_Reddy_Resume.pdf"><img src="assets/btn-resume.svg" height="56" alt="Resume"/></a>
+</p>
 
-I find what's wrong in systems and prove it with evidence. I've done two years of contract work in financial services, healthcare and enterprise IT, and I'm now building **Civic311**, a tool that tests whether government records match the evidence behind them.
+<img src="assets/title-about.svg" width="100%" alt="01 About"/>
+<img src="assets/about.svg" width="100%" alt="About Ganesh"/>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-ganesh--reddy34-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ganesh-reddy34/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-ganesh__portfolio-E7192D?style=flat-square)](https://ganeshredd.github.io/ganesh_portfolio/)
+<img src="assets/title-work.svg" width="100%" alt="02 Featured work"/>
 
-![CompTIA CySA+](https://img.shields.io/badge/CompTIA-CySA%2B-C8202F?style=flat-square)
-![AWS Certified Developer](https://img.shields.io/badge/AWS-Certified%20Developer%20Associate-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white)
-![M.S. Cybersecurity](https://img.shields.io/badge/M.S.-Cybersecurity%2C%20USF-006747?style=flat-square)
-![Doctoral student](https://img.shields.io/badge/Doctorate-in%20progress-2453FF?style=flat-square)
+<a href="https://ganeshredd.github.io/ganesh_portfolio/#projects"><img src="assets/project-civic311.svg" width="100%" alt="Civic311 — verifying 20,662 government records"/></a>
 
----
+<a href="https://ganeshredd.github.io/ganesh_portfolio/#experience"><img src="assets/project-threat.svg" width="100%" alt="Threat hunting and response"/></a>
 
-### 🔎 Featured project: Civic311
+<a href="https://ganeshredd.github.io/ganesh_portfolio/#experience"><img src="assets/project-vuln.svg" width="100%" alt="Vulnerability management: scan, validate, remediate"/></a>
 
-A Python verification engine that checks whether municipal 311 service requests marked "closed" are backed by operational evidence.
+<a href="https://ganeshredd.github.io/ganesh_portfolio/#experience"><img src="assets/project-audit.svg" width="100%" alt="Audit automation: 95% less manual work"/></a>
 
-| | |
-|---|---|
-| **20,662** | government records reviewed |
-| **19,436** | work orders cross-checked |
-| **5,378** | requests flagged for evidence review |
-| **36** | potential status inconsistencies found |
-| **10/10** | automated tests passing |
+<p align="center">
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/#projects"><img src="assets/btn-details.svg" height="56" alt="Read more on the portfolio"/></a>
+</p>
 
-- Flags conflicting statuses, missing evidence, incomplete record relationships and timestamp anomalies
-- SHA-256 evidence integrity and source-record traceability for reproducible results
-- Streamlit dashboard for reviewing the evidence behind each flagged request
-- Public records requests filed in Chicago, San Antonio and Tampa
+<img src="assets/title-toolkit.svg" width="100%" alt="03 Toolkit"/>
+<img src="assets/toolkit.svg" width="100%" alt="Toolkit"/>
 
----
+<img src="assets/title-impact.svg" width="100%" alt="04 Impact"/>
 
-### 🛠️ Tools I use
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=Ganeshredd&show_icons=true&hide_border=true&hide_rank=true&border_radius=14&bg_color=0a0f17&title_color=ff303d&text_color=c5cbd4&icon_color=ff303d&custom_title=GitHub%20at%20a%20glance" height="170" alt="GitHub stats"/>
+</p>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Ganeshredd&bg_color=0a0f17&color=c5cbd4&line=ff303d&point=ffffff&area=true&area_color=e7192d&hide_border=true&radius=14&custom_title=Contribution%20activity" width="100%" alt="Contribution activity"/>
 
-**Vulnerability management:** Rapid7 InsightVM · Nessus · Qualys · OpenVAS · CIS Benchmarks · NVD
-**Detection & response:** Splunk · LogRhythm · EDR/XDR · SOAR · MITRE ATT&CK · Wireshark · Volatility
-**Offensive testing:** Metasploit · Burp Suite · Kali Linux · OWASP Top 10
-**Cloud & identity:** AWS · Azure · GCP · Okta · Active Directory · Zero Trust
+<img src="assets/title-certs.svg" width="100%" alt="05 Credentials"/>
+<img src="assets/certs.svg" width="100%" alt="Certifications and education"/>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![Splunk](https://img.shields.io/badge/Splunk-000000?style=flat-square&logo=splunk&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+<img src="assets/title-connect.svg" width="100%" alt="06 Connect"/>
 
----
+<p align="center">
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venkataganeshreddyannapureddy@gmail.com"><img src="assets/btn-email.svg" height="56" alt="Email"/></a>
+  <a href="https://www.linkedin.com/in/ganesh-reddy34/"><img src="assets/btn-linkedin.svg" height="56" alt="LinkedIn"/></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="assets/btn-portfolio.svg" height="56" alt="Portfolio"/></a>
+  <a href="https://ganeshredd.github.io"><img src="assets/btn-website.svg" height="56" alt="Website"/></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/Venkataganesh_Reddy_Resume.pdf"><img src="assets/btn-resume.svg" height="56" alt="Resume"/></a>
+</p>
 
-### 💼 Experience (contract)
-
-- **Cyber Security Analyst**, Bits and Binaries, Tampa FL (2026): threat hunting, penetration testing, security automation for trading systems
-- **Software Engineer**, Johnson-Lancaster (2025): automated drawing-vs-spec checks that cut manual audit work by 95%
-- **Cyber Security Engineer**, Profile Dm (2025): SIEM monitoring, ransomware investigation and SOAR triage for healthcare systems
-- **Cyber Security Analyst**, Open cloud IT, Tampa FL (2024–2025): Rapid7 vulnerability scanning, validation and remediation
-
----
-
-### 📫 Contact
-
-📧 venkataganeshreddyannapureddy@gmail.com · 💼 [LinkedIn](https://www.linkedin.com/in/ganesh-reddy34/) · 🌐 [ganeshredd.github.io](https://ganeshredd.github.io) · 📍 Tampa, FL · Open to relocation
-
-💼 Looking for roles in **vulnerability management, security operations and security engineering**.
+<a href="https://ganeshredd.github.io/ganesh_portfolio/">
+  <img src="assets/footer.svg" width="100%" alt="Ganesh — find what's wrong, prove it with evidence"/>
+</a>
