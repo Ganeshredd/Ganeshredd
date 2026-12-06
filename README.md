@@ -31,10 +31,7 @@
 
 <img src="assets/title-impact.svg" width="100%" alt="04 Impact"/>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Ganeshredd&show_icons=true&hide_border=true&hide_rank=true&border_radius=14&bg_color=0a0f17&title_color=ff303d&text_color=c5cbd4&icon_color=ff303d&custom_title=GitHub%20at%20a%20glance" height="170" alt="GitHub stats"/>
-</p>
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Ganeshredd&bg_color=0a0f17&color=c5cbd4&line=ff303d&point=ffffff&area=true&area_color=e7192d&hide_border=true&radius=14&custom_title=Contribution%20activity" width="100%" alt="Contribution activity"/>
+<img src="assets/impact.svg" width="100%" alt="Impact: 20,662 records verified, 95% less manual audit work, 4 security engagements, 3 industries"/>
 
 <img src="assets/title-certs.svg" width="100%" alt="05 Credentials"/>
 <img src="assets/certs.svg" width="100%" alt="Certifications and education"/>
