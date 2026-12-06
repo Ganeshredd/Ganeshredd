@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="52" viewBox="0 0 168 52">
+<style>text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}.u{animation:u 3s ease-in-out infinite;transform-box:fill-box;transform-origin:left}@keyframes u{0%,100%{transform:scaleX(.35)}50%{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x=".5" y=".5" width="167" height="51" rx="12" fill="#111824" stroke="#1f2a3a"/><path transform="translate(20 15) scale(0.9166666666666666)" d="M2 5h20v14H2zM4 7v.5l8 5 8-5V7z" fill="#ff2d3d"/>
+<text x="54" y="32" font-size="15" font-weight="700" fill="#eef2f7">Email</text><rect x="14" y="47" width="140" height="3" rx="1.5" fill="#ff2d3d" class="u" style="animation-delay:0.3s"/></svg>
