@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="130" viewBox="0 0 900 130" role="img">
-<style>text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace} .ft{transform-box:fill-box;transform-origin:center;animation:ft 4s ease-in-out infinite}@keyframes ft{50%{transform:scaleX(.3)}}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="140" viewBox="0 0 900 140" role="img">
+<style>text{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}
+.drift{animation:drift 16s ease-in-out infinite}@keyframes drift{50%{transform:translate(-18px,12px)}}
+.d{animation:dd 2s ease-in-out infinite}@keyframes dd{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111824"/><stop offset="1" stop-color="#0b0f16"/></linearGradient>
-<radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="#ff2d3d" stop-opacity=".22"/><stop offset=".6" stop-color="#ff2d3d" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs>
-<rect x=".5" y=".5" width="899" height="129" rx="18" fill="url(#bgg)" stroke="#1f2a3a"/>
-<rect x=".5" y=".5" width="899" height="129" rx="18" fill="url(#grid)"/>
-<rect x=".5" y=".5" width="899" height="129" rx="18" fill="url(#glow)"/>
-<text x="450" y="60" font-size="26" font-weight="800" font-style="italic" fill="#eef2f7" text-anchor="middle">Find what's wrong. <tspan fill="#ff2d3d">Prove it with evidence.</tspan></text><text x="450" y="92" class="m" font-size="12" letter-spacing="2" fill="#5d6a7b" text-anchor="middle">THANKS FOR STOPPING BY · GANESH&lt;/&gt;</text><rect x="300" y="108" width="300" height="2" rx="1" fill="#ff2d3d" class="ft"/></svg>
+<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#ecfdf5"/></linearGradient>
+<linearGradient id="brand" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+<clipPath id="cardclip"><rect width="900" height="140" rx="22"/></clipPath></defs>
+<g clip-path="url(#cardclip)"><rect width="900" height="140" fill="url(#bgg)"/><circle cx="840" cy="30" r="150" fill="#8b5cf6" opacity=".10" class="drift"/><circle cx="60" cy="130" r="130" fill="#0ea5e9" opacity=".10" class="drift" style="animation-delay:-6s"/><circle cx="495" cy="180" r="110" fill="#10b981" opacity=".09" class="drift" style="animation-delay:-11s"/></g>
+<rect x=".5" y=".5" width="899" height="139" rx="22" fill="none" stroke="#e4e1f3"/>
+<text x="450" y="66" font-size="26" font-weight="800" fill="#1e1b4b" text-anchor="middle">Find what's wrong. <tspan fill="url(#brand)">Prove it with evidence.</tspan></text><text x="450" y="98" font-size="13" fill="#55597a" text-anchor="middle">Thanks for stopping by ✦ this profile refreshes itself every day</text><circle cx="390" cy="120" r="5" fill="#8b5cf6" class="d" style="animation-delay:0.0s"/><circle cx="420" cy="120" r="5" fill="#0ea5e9" class="d" style="animation-delay:0.25s"/><circle cx="450" cy="120" r="5" fill="#10b981" class="d" style="animation-delay:0.5s"/><circle cx="480" cy="120" r="5" fill="#f97316" class="d" style="animation-delay:0.75s"/></svg>

@@ -2,8 +2,8 @@
  "followers": 3,
  "repos": 8,
  "stars": 28,
- "total": 66,
- "commits": 59,
+ "total": 69,
+ "commits": 62,
  "prs": 1,
  "issues": 0,
  "newrepos": 6,
@@ -1496,38 +1496,45 @@
   ],
   [
    "2026-12-06",
-   29
+   32
   ]
  ],
- "updated": "2026-12-06",
  "recent": [
   {
    "name": "ganesh_portfolio",
    "desc": "Personal portfolio website",
-   "pushed": "2026-12-06T22:30:00Z",
+   "pushed": "2026-12-06T22:31:06Z",
    "lang": "HTML",
    "color": "#e34c26"
   },
   {
+   "name": "flaskApp",
+   "desc": "",
+   "pushed": "2026-12-06T10:45:29Z",
+   "lang": "PowerShell",
+   "color": "#012456"
+  },
+  {
    "name": "Ganeshredd.github.io",
    "desc": "Personal website: about, links and writing",
-   "pushed": "2026-12-06T15:00:00Z",
+   "pushed": "2026-12-06T09:02:05Z",
    "lang": "HTML",
    "color": "#e34c26"
   },
   {
    "name": "civic311",
    "desc": "Independent municipal data integrity and closure verification framework",
-   "pushed": "2026-12-06T14:00:00Z",
+   "pushed": "2026-12-06T09:01:36Z",
    "lang": "",
    "color": "#999"
   },
   {
    "name": "clearpath-jobs",
    "desc": "",
-   "pushed": "2026-12-05T20:00:00Z",
+   "pushed": "2026-03-20T01:21:06Z",
    "lang": "JavaScript",
    "color": "#f1e05a"
   }
- ]
+ ],
+ "updated": "2026-12-06"
 }
