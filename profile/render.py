@@ -127,11 +127,11 @@ def header(d):
     for i, n in enumerate(["shield", "lock", "radar", "term", "bug", "cloud", "py", "gh"]):
         a = -math.pi / 2 + i / 8 * 2 * math.pi; x, y = cx + 158 * math.cos(a), cy + 158 * math.sin(a)
         orbit.append(f'<g class="fl" style="animation-delay:-{i*0.7:.1f}s"><circle cx="{x:.1f}" cy="{y:.1f}" r="17" fill="#121a26" stroke="#2c3a4c"/>{icon(n, x-9, y-9, 18, PINK if i%2 else RED)}</g>')
-    stats = [(d["followers"], "followers"), (d["repos"], "repositories"), (d["stars"], "stars"), (d["total"], "contributions / yr")]
+    stats = [(d["followers"], "followers"), (d["repos"], "repositories"), (d["stars"], "stars"), (d["total"], "contributions")]
     sx, st = 430, []
     for v, l in stats:
         st.append(f'<text x="{sx}" y="318" font-size="30" font-weight="800" fill="{INK}" font-style="italic">{v:,}</text><text x="{sx}" y="340" class="m" font-size="10.5" letter-spacing="1" fill="{DIM}">{l}</text>')
-        sx += max(96, len(l) * 7 + 30)
+        sx += 108
     info = [("pin", "Tampa, FL · open to relocate"), ("cap", "Doctorate in Cybersecurity · University of the Cumberlands"),
             ("bolt", "Focus: Vulnerability mgmt · Threat hunting · Automation")]
     inf = "".join(f'{icon(n, 430, 196+i*26, 15)}<text x="454" y="208+{i*26}" font-size="14" fill="#c5cdd8">{esc(t)}</text>'.replace(f'y="208+{i*26}"', f'y="{208+i*26}"') for i, (n, t) in enumerate(info))
@@ -149,8 +149,7 @@ def header(d):
 <text x="430" y="78" class="m" font-size="13" fill="{MUT}">~/github <tspan fill="{RED}">$</tspan> whoami</text>
 <text x="428" y="122" font-size="36" font-weight="800" font-style="italic" fill="{INK}" letter-spacing="-1" textLength="420" lengthAdjust="spacingAndGlyphs">VENKATAGANESH REDDY</text>
 <text x="428" y="162" font-size="36" font-weight="800" font-style="italic" fill="url(#nm)" letter-spacing="-1">ANNAPUREDDY</text>
-<g><clipPath id="tc"><rect x="430" y="168" width="420" height="22" class="type"/></clipPath>
-<text x="430" y="184" class="m" font-size="15" fill="#ffd166" clip-path="url(#tc)">Cybersecurity Analyst · Security Researcher</text></g>
+<text x="430" y="184" class="m" font-size="15" fill="#ffd166">Cybersecurity Analyst · Security Researcher<tspan class="caret" fill="{RED}"> ▍</tspan></text>
 {inf}
 <line x1="430" y1="282" x2="860" y2="282" stroke="{LINE}"/>
 {''.join(st)}'''
@@ -161,7 +160,7 @@ def header(d):
 .fl{{animation:fl 5s ease-in-out infinite}}@keyframes fl{{50%{{transform:translateY(-5px)}}}}
 .scan{{animation:sc 3.5s linear infinite}}@keyframes sc{{from{{transform:translateY(0)}}to{{transform:translateY({2*R}px)}}}}
 .blink{{animation:bl 1.6s ease-in-out infinite}}@keyframes bl{{50%{{opacity:.3}}}}
-.type{{animation:ty 7s steps(44) infinite}}@keyframes ty{{0%,70%{{width:420px}}78%{{width:0}}100%{{width:420px}}}}"""
+.caret{{animation:bl 1.1s steps(1) infinite}}"""
     save("01-header.svg", card(W, H, body, style))
 
 # ---------- 02 about (chat) ----------
@@ -311,10 +310,27 @@ def activity(d):
 .pk{{animation:pk 2s ease-in-out infinite}}@keyframes pk{{50%{{stroke-width:4}}}}"""
     save("07-activity.svg", card(W, H, body, style))
 
+
+# ---------- 05 impact ----------
+def impact():
+    W, H = 900, 230
+    items = [("20,662", "public records verified", "Civic311 research"), ("95%", "less manual audit work", "Johnson-Lancaster"),
+             ("4", "security engagements", "3 industries"), ("36", "inconsistencies flagged", "evidence-backed")]
+    out = [label(30, 36, "05", "Impact")]
+    for i, (v, t, sub) in enumerate(items):
+        x = 30 + i * 213.5
+        out.append(f'<g class="imp" style="animation-delay:{i*0.5}s"><rect x="{x}" y="60" width="199.5" height="140" rx="14" fill="#101826" stroke="#24303f"/>'
+                   f'<rect x="{x}" y="60" width="4" height="140" rx="2" fill="{RED}"/>'
+                   f'<text x="{x+22}" y="112" font-size="38" font-weight="800" font-style="italic" fill="{INK}">{v}</text>'
+                   f'<text x="{x+22}" y="146" font-size="13.5" fill="#dfe4ea">{esc(t)}</text>'
+                   f'<text x="{x+22}" y="172" class="m" font-size="10.5" letter-spacing="1" fill="{DIM}">{esc(sub.upper())}</text></g>')
+    style = ".imp rect:first-child{animation:ip 6s ease-in-out infinite}@keyframes ip{0%,100%{stroke:#24303f}10%{stroke:#ff2d3d}25%{stroke:#24303f}}"
+    save("05-impact.svg", card(W, H, "".join(out), style))
+
 # ---------- 08 repo cards ----------
 REPOS = [("civic311", "Research", "#ff2d3d", "Independent municipal data-integrity framework: are 20,662 city service-request closures backed by evidence?", ("#ff6b75", "#ff9aa2")),
          ("clearpath-jobs", "JavaScript", "#f1e05a", "Job-search OS: live postings from 130+ career APIs, an application pipeline and AI-tailored resumes.", ("#ffb15c", "#ffd59a")),
-         ("ganesh_portfolio", "HTML", "#e34c26", "Cinematic cybersecurity portfolio with an intro video, case studies and a styled web resume.", ("#7fdcc0", "#bff0de")),
+         ("ganesh_portfolio", "HTML", "#e34c26", "Editorial cybersecurity portfolio: in-page intro video, animated case studies and a web resume.", ("#7fdcc0", "#bff0de")),
          ("flaskApp", "Python", "#3572A5", "Flask club website with user registration, login sessions and a MySQL backend, ready to deploy.", ("#c9a7ff", "#e6d7ff"))]
 def repos():
     for i, (n, lang, lc, desc, (c1, c2)) in enumerate(REPOS, 1):
@@ -359,5 +375,7 @@ def footer():
 
 if __name__ == "__main__":
     d = load()
-    header(d); about(); stack(); stats(d); languages(d); streak(d); contributions(d); activity(d); repos(); links(); footer()
+    for old in ('05-streak.svg', '06-contributions.svg', '07-activity.svg'):
+        (CARDS / old).unlink(missing_ok=True)
+    header(d); about(); stack(); stats(d); languages(d); impact(); repos(); links(); footer()
     print("rendered", len(list(CARDS.glob("*.svg"))), "cards ·", d["total"], "contributions")
