@@ -1499,5 +1499,35 @@
    29
   ]
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-06",
+ "recent": [
+  {
+   "name": "ganesh_portfolio",
+   "desc": "Personal portfolio website",
+   "pushed": "2026-12-06T22:30:00Z",
+   "lang": "HTML",
+   "color": "#e34c26"
+  },
+  {
+   "name": "Ganeshredd.github.io",
+   "desc": "Personal website: about, links and writing",
+   "pushed": "2026-12-06T15:00:00Z",
+   "lang": "HTML",
+   "color": "#e34c26"
+  },
+  {
+   "name": "civic311",
+   "desc": "Independent municipal data integrity and closure verification framework",
+   "pushed": "2026-12-06T14:00:00Z",
+   "lang": "",
+   "color": "#999"
+  },
+  {
+   "name": "clearpath-jobs",
+   "desc": "",
+   "pushed": "2026-12-05T20:00:00Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  }
+ ]
 }

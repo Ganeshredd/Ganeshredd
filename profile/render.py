@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
-"""Render animated SVG cards for the GitHub profile README.
+"""Render the animated SVG cards for the GitHub profile README.
 
-Pulls live data from the GitHub GraphQL API (GITHUB_TOKEN) and caches it in
-profile/data.json, so a failed API call never breaks the cards.
+Pulls live data from the GitHub GraphQL API (GITHUB_TOKEN), caches it in
+profile/data.json, redraws every card, and stamps each image link in
+README.md with a content hash so GitHub never shows a stale cached card.
 Run daily by .github/workflows/profile-cards.yml.
 """
-import base64, datetime as dt, html, json, math, os, urllib.request
+import base64, datetime as dt, hashlib, html, json, math, os, re, urllib.request
 from pathlib import Path
 
 USER = "Ganeshredd"
 ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parent
 CARDS = ROOT / "cards"
 CACHE = ROOT / "data.json"
 CARDS.mkdir(exist_ok=True)
 
-# ---------- palette ----------
-BG, BG2, LINE = "#0b0f16", "#111824", "#1f2a3a"
-RED, RED2, PINK = "#ff2d3d", "#ff6b75", "#ffb3b9"
-INK, MUT, DIM = "#eef2f7", "#9aa6b5", "#5d6a7b"
+# ---------- palette: soft daylight ----------
+INK, MUT, DIM = "#1e1b4b", "#55597a", "#8b8fa8"
+LINE = "#e4e1f3"
+LAV, SKY, MINT, PEACH, ROSE, BUTTER = "#8b5cf6", "#0ea5e9", "#10b981", "#f97316", "#ec4899", "#eab308"
+TINT = {LAV: "#f1ecff", SKY: "#e6f6fe", MINT: "#e3f8ef", PEACH: "#fff0e4", ROSE: "#fdebf4", BUTTER: "#fdf6d8"}
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
-HEAT = ["#161d29", "#5c1119", "#9b1726", "#e11d30", "#ff5a66"]
 
 def esc(t): return html.escape(str(t), quote=True)
 
@@ -29,6 +31,8 @@ QUERY = """query($login:String!){user(login:$login){
  followers{totalCount}
  repositories(ownerAffiliations:OWNER,privacy:PUBLIC,first:100){totalCount nodes{isFork stargazerCount
    languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}
+ recent:repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:6,orderBy:{field:PUSHED_AT,direction:DESC}){
+   nodes{name description pushedAt primaryLanguage{name color}}}
  contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions
    totalRepositoryContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
 
@@ -47,12 +51,15 @@ def fetch():
             n = e["node"]["name"]; langs.setdefault(n, [0, e["node"]["color"] or "#888"])[0] += e["size"]
     cc = u["contributionsCollection"]
     days = [[d["date"], d["contributionCount"]] for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+    recent = [{"name": r["name"], "desc": r["description"] or "", "pushed": r["pushedAt"],
+               "lang": (r["primaryLanguage"] or {}).get("name", ""), "color": (r["primaryLanguage"] or {}).get("color", "#999")}
+              for r in u["recent"]["nodes"] if r["name"] != USER]
     return {"followers": u["followers"]["totalCount"], "repos": u["repositories"]["totalCount"],
             "stars": sum(r["stargazerCount"] for r in repos if not r["isFork"]),
             "total": cc["contributionCalendar"]["totalContributions"],
             "commits": cc["totalCommitContributions"], "prs": cc["totalPullRequestContributions"],
             "issues": cc["totalIssueContributions"], "newrepos": cc["totalRepositoryContributions"],
-            "langs": langs, "days": days, "updated": dt.date.today().isoformat()}
+            "langs": langs, "days": days, "recent": recent, "updated": dt.date.today().isoformat()}
 
 def load():
     try:
@@ -62,36 +69,31 @@ def load():
         print("API failed, using cache:", e)
     return json.loads(CACHE.read_text())
 
-def streaks(days):
-    cur = best = run = 0
-    for _, c in days:
-        run = run + 1 if c else 0; best = max(best, run)
-    for i, (_, c) in enumerate(reversed(days)):
-        if c: cur += 1
-        elif i == 0: continue          # today not counted yet
-        else: break
-    return cur, best, sum(1 for _, c in days if c)
-
-# ---------- helpers ----------
-def card(w, h, body, style="", r=18):
+# ---------- shared pieces ----------
+def card(w, h, body, style="", bg=("#ffffff", "#f7f5ff"), blobs=True, r=22):
+    blob = (f'<circle cx="{w-60}" cy="30" r="150" fill="{LAV}" opacity=".10" class="drift"/>'
+            f'<circle cx="60" cy="{h-10}" r="130" fill="{SKY}" opacity=".10" class="drift" style="animation-delay:-6s"/>'
+            f'<circle cx="{w*0.55:.0f}" cy="{h+40}" r="110" fill="{MINT}" opacity=".09" class="drift" style="animation-delay:-11s"/>') if blobs else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">
-<style>text{{font-family:{SANS}}} .m{{font-family:{MONO}}} {style}
+<style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}
+.drift{{animation:drift 16s ease-in-out infinite}}@keyframes drift{{50%{{transform:translate(-18px,12px)}}}}
+{style}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/></linearGradient>
-<radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="{RED}" stop-opacity=".22"/><stop offset=".6" stop-color="{RED}" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs>
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{r}" fill="url(#bgg)" stroke="{LINE}"/>
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{r}" fill="url(#grid)"/>
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{r}" fill="url(#glow)"/>
+<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{bg[0]}"/><stop offset="1" stop-color="{bg[1]}"/></linearGradient>
+<linearGradient id="brand" x1="0" x2="1"><stop offset="0" stop-color="{LAV}"/><stop offset=".55" stop-color="{SKY}"/><stop offset="1" stop-color="{MINT}"/></linearGradient>
+<clipPath id="cardclip"><rect width="{w}" height="{h}" rx="{r}"/></clipPath></defs>
+<g clip-path="url(#cardclip)"><rect width="{w}" height="{h}" fill="url(#bgg)"/>{blob}</g>
+<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{r}" fill="none" stroke="{LINE}"/>
 {body}</svg>'''
 
-def label(x, y, n, t):
-    return (f'<text x="{x}" y="{y}" class="m" font-size="12" letter-spacing="3" fill="{RED}">///</text>'
-            f'<text x="{x+40}" y="{y}" class="m" font-size="12" letter-spacing="3" fill="{MUT}">{n} · {esc(t.upper())}</text>')
+def label(x, y, n, t, color=LAV):
+    return (f'<rect x="{x}" y="{y-14}" width="26" height="20" rx="6" fill="{TINT.get(color, "#f1ecff")}"/>'
+            f'<text x="{x+13}" y="{y}" class="m" font-size="11" font-weight="700" fill="{color}" text-anchor="middle">{n}</text>'
+            f'<text x="{x+36}" y="{y}" font-size="15" font-weight="700" fill="{INK}">{esc(t)}</text>')
 
 def save(name, svg): (CARDS / name).write_text(svg)
 
-ICONS = {  # 24x24 single-path glyphs
+ICONS = {
  "pin": "M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z",
  "cap": "M12 3L1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z",
  "bolt": "M13 2L4 14h6l-1 8 9-12h-6z",
@@ -102,236 +104,193 @@ ICONS = {  # 24x24 single-path glyphs
  "gh": "M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z",
  "web": "M12 2a10 10 0 100 20 10 10 0 000-20zm7.9 9h-3.9a15.7 15.7 0 00-1.4-6.4A8 8 0 0119.9 11zM12 4.1c1 1.6 1.8 4 2 6.9h-4c.2-2.9 1-5.3 2-6.9zM9.4 4.6A15.7 15.7 0 008 11H4.1a8 8 0 015.3-6.4zM4.1 13H8a15.7 15.7 0 001.4 6.4A8 8 0 014.1 13zm7.9 6.9c-1-1.6-1.8-4-2-6.9h4c-.2 2.9-1 5.3-2 6.9zm2.6-.5A15.7 15.7 0 0016 13h3.9a8 8 0 01-5.3 6.4z",
  "doc": "M6 2h9l5 5v15H6zm8 1.5V8h4.5zM8 12h10v2H8zm0 4h10v2H8z",
- "fire": "M13 2s1 3-1 6-4 4-4 8a6 6 0 0012 0c0-3-2-5-2-5s0 3-2 3c0 0 2-4-3-12z",
  "radar": "M12 2a10 10 0 1010 10h-2a8 8 0 11-8-8zm0 4a6 6 0 106 6h-2a4 4 0 11-4-4zm0 4a2 2 0 102 2l7-7-1.4-1.4z",
  "term": "M3 4h18v16H3zm2 2v12h14V6zm2 2l4 4-4 4-1.4-1.4L8.2 12 5.6 9.4zm5 6h5v2h-5z",
  "bug": "M14 4l1.5-2 1.6 1.2L15.8 5A5 5 0 0117 8h3v2h-3v2h3v2h-3a5 5 0 01-10 0H4v-2h3v-2H4V8h3a5 5 0 011.2-3L7 3.2 8.5 2 10 4a5 5 0 014 0z",
  "cloud": "M7 19a5 5 0 01-.6-10A6.5 6.5 0 0119 9.5 4.8 4.8 0 0118.5 19z",
  "py": "M11.9 2c-5 0-4.7 2.2-4.7 2.2v2.3h4.8v.7H5.3S2 6.8 2 11.9s2.9 4.9 2.9 4.9h1.7v-2.4s-.1-2.9 2.8-2.9h4.8s2.7 0 2.7-2.6V4.6S17.3 2 11.9 2zM9.3 3.5a.9.9 0 110 1.8.9.9 0 010-1.8zM12.1 22c5 0 4.7-2.2 4.7-2.2v-2.3H12v-.7h6.7s3.3.4 3.3-4.7-2.9-4.9-2.9-4.9h-1.7v2.4s.1 2.9-2.8 2.9H9.8s-2.7 0-2.7 2.6v4.3S6.7 22 12.1 22zm2.6-1.5a.9.9 0 110-1.8.9.9 0 010 1.8z",
+ "spark": "M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z",
 }
-def icon(name, x, y, s=16, fill=RED):
-    k = s / 24
-    return f'<path transform="translate({x} {y}) scale({k})" d="{ICONS[name]}" fill="{fill}"/>'
+def icon(name, x, y, s=16, fill=LAV):
+    return f'<path transform="translate({x} {y}) scale({s/24})" d="{ICONS[name]}" fill="{fill}"/>'
 
 PHOTO = "data:image/jpeg;base64," + base64.b64encode((ROOT / "portrait.jpg").read_bytes()).decode()
 
 # ---------- 01 header ----------
 def header(d):
     W, H, cx, cy, R = 900, 380, 190, 190, 104
-    segs = []
-    for i in range(48):
-        a = i / 48 * 2 * math.pi; r1, r2 = R + 18, R + (32 if i % 6 == 0 else 26)
-        col = [RED, RED2, "#ff8a3d", "#5c1119"][(i * 7) % 4] if i % 3 else "#2a1a22"
-        segs.append(f'<line x1="{cx+r1*math.cos(a):.1f}" y1="{cy+r1*math.sin(a):.1f}" x2="{cx+r2*math.cos(a):.1f}" y2="{cy+r2*math.sin(a):.1f}" stroke="{col}" stroke-width="4" stroke-linecap="round"/>')
     orbit = []
-    for i, n in enumerate(["shield", "lock", "radar", "term", "bug", "cloud", "py", "gh"]):
-        a = -math.pi / 2 + i / 8 * 2 * math.pi; x, y = cx + 158 * math.cos(a), cy + 158 * math.sin(a)
-        orbit.append(f'<g class="fl" style="animation-delay:-{i*0.7:.1f}s"><circle cx="{x:.1f}" cy="{y:.1f}" r="17" fill="#121a26" stroke="#2c3a4c"/>{icon(n, x-9, y-9, 18, PINK if i%2 else RED)}</g>')
-    stats = [(d["followers"], "followers"), (d["repos"], "repositories"), (d["stars"], "stars"), (d["total"], "contributions")]
-    sx, st = 430, []
-    for v, l in stats:
-        st.append(f'<text x="{sx}" y="318" font-size="30" font-weight="800" fill="{INK}" font-style="italic">{v:,}</text><text x="{sx}" y="340" class="m" font-size="10.5" letter-spacing="1" fill="{DIM}">{l}</text>')
-        sx += 108
-    info = [("pin", "Tampa, FL · open to relocate"), ("cap", "Doctorate in Cybersecurity · University of the Cumberlands"),
-            ("bolt", "Focus: Vulnerability mgmt · Threat hunting · Automation")]
-    inf = "".join(f'{icon(n, 430, 196+i*26, 15)}<text x="454" y="208+{i*26}" font-size="14" fill="#c5cdd8">{esc(t)}</text>'.replace(f'y="208+{i*26}"', f'y="{208+i*26}"') for i, (n, t) in enumerate(info))
+    for i, (n, c) in enumerate([("shield", LAV), ("lock", SKY), ("radar", MINT), ("term", PEACH), ("bug", ROSE), ("cloud", SKY), ("py", BUTTER), ("gh", INK)]):
+        a = -math.pi / 2 + i / 8 * 2 * math.pi; x, y = cx + 160 * math.cos(a), cy + 160 * math.sin(a)
+        orbit.append(f'<g class="fl" style="animation-delay:-{i*0.8:.1f}s"><circle cx="{x:.1f}" cy="{y:.1f}" r="19" fill="#fff" stroke="{LINE}"/>'
+                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="19" fill="{TINT.get(c, "#f1f1f7")}" opacity=".7"/>{icon(n, x-9, y-9, 18, c)}</g>')
+    stats = [(d["followers"], "followers", LAV), (d["repos"], "repositories", SKY), (d["stars"], "stars", BUTTER), (d["total"], "contributions", MINT)]
+    st = []
+    for i, (v, l, c) in enumerate(stats):
+        x = 430 + i * 108
+        st.append(f'<rect x="{x}" y="292" width="98" height="58" rx="14" fill="{TINT[c]}"/>'
+                  f'<text x="{x+14}" y="322" font-size="22" font-weight="800" fill="{INK}">{v:,}</text>'
+                  f'<text x="{x+14}" y="340" font-size="11" fill="{MUT}">{l}</text>')
+    info = [("pin", "Tampa, FL · open to relocate", ROSE), ("cap", "Doctorate in Cybersecurity · University of the Cumberlands", LAV),
+            ("bolt", "Focus: vulnerability mgmt · threat hunting · automation", PEACH)]
+    inf = "".join(f'{icon(n, 430, 200+i*26, 15, c)}<text x="454" y="{212+i*26}" font-size="14" fill="{MUT}">{esc(t)}</text>' for i, (n, t, c) in enumerate(info))
     body = f'''
 <defs><clipPath id="pc"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>
-<radialGradient id="halo"><stop offset=".55" stop-color="{RED}" stop-opacity=".35"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>
-<linearGradient id="nm" x1="0" x2="1"><stop offset="0" stop-color="{RED}"/><stop offset=".5" stop-color="{PINK}"/><stop offset="1" stop-color="{RED}"/></linearGradient></defs>
-<circle cx="{cx}" cy="{cy}" r="{R+60}" fill="url(#halo)" class="pulse"/>
-<g class="spin">{''.join(segs)}</g>
-<circle cx="{cx}" cy="{cy}" r="{R+8}" fill="none" stroke="{RED}" stroke-width="2" stroke-dasharray="60 14 6 14" class="spin2"/>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{LAV}"/><stop offset=".5" stop-color="{SKY}"/><stop offset="1" stop-color="{MINT}"/></linearGradient></defs>
+<circle cx="{cx}" cy="{cy}" r="{R+44}" fill="url(#ring)" opacity=".12" class="pulse"/>
+<circle cx="{cx}" cy="{cy}" r="{R+22}" fill="none" stroke="url(#ring)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" class="spin"/>
+<circle cx="{cx}" cy="{cy}" r="{R+9}" fill="none" stroke="url(#ring)" stroke-width="4" stroke-dasharray="120 30 50 30" stroke-linecap="round" class="spin2"/>
+<circle cx="{cx}" cy="{cy}" r="{R+2}" fill="#fff"/>
 <image href="{PHOTO}" xlink:href="{PHOTO}" x="{cx-R}" y="{cy-R}" width="{2*R}" height="{2*R}" clip-path="url(#pc)" preserveAspectRatio="xMidYMid slice"/>
-<g clip-path="url(#pc)"><rect x="{cx-R}" y="{cy-R}" width="{2*R}" height="3" fill="{RED}" opacity=".7" class="scan"/></g>
-<circle cx="{cx+74}" cy="{cy+74}" r="13" fill="{BG}" stroke="{RED}" stroke-width="2"/><circle cx="{cx+74}" cy="{cy+74}" r="5" fill="#33e07a" class="blink"/>
+<g transform="translate({cx+22} {cy+86})"><rect width="62" height="24" rx="12" fill="#fff" stroke="{LINE}"/><circle cx="14" cy="12" r="5" fill="{MINT}" class="blink"/><text x="25" y="16" font-size="11" font-weight="700" fill="{INK}">online</text></g>
 {''.join(orbit)}
-<text x="430" y="78" class="m" font-size="13" fill="{MUT}">~/github <tspan fill="{RED}">$</tspan> whoami</text>
-<text x="428" y="122" font-size="36" font-weight="800" font-style="italic" fill="{INK}" letter-spacing="-1" textLength="420" lengthAdjust="spacingAndGlyphs">VENKATAGANESH REDDY</text>
-<text x="428" y="162" font-size="36" font-weight="800" font-style="italic" fill="url(#nm)" letter-spacing="-1">ANNAPUREDDY</text>
-<text x="430" y="184" class="m" font-size="15" fill="#ffd166">Cybersecurity Analyst · Security Researcher<tspan class="caret" fill="{RED}"> ▍</tspan></text>
+<text x="430" y="70" class="m" font-size="13" fill="{DIM}">hello, I'm</text>
+<text x="428" y="114" font-size="38" font-weight="800" fill="{INK}" letter-spacing="-1" textLength="420" lengthAdjust="spacingAndGlyphs">Venkataganesh Reddy</text>
+<text x="428" y="154" font-size="38" font-weight="800" fill="url(#brand)" letter-spacing="-1">Annapureddy</text>
+<rect x="430" y="168" width="330" height="26" rx="13" fill="{TINT[SKY]}"/>
+<text x="444" y="186" font-size="13.5" font-weight="600" fill="#0369a1">Cybersecurity Analyst · Security Researcher <tspan class="caret" fill="{LAV}">✦</tspan></text>
 {inf}
-<line x1="430" y1="282" x2="860" y2="282" stroke="{LINE}"/>
 {''.join(st)}'''
-    style = f""".spin{{transform-origin:{cx}px {cy}px;animation:sp 26s linear infinite}}
-.spin2{{transform-origin:{cx}px {cy}px;animation:sp 14s linear infinite reverse}}
-@keyframes sp{{to{{transform:rotate(360deg)}}}}
-.pulse{{transform-origin:{cx}px {cy}px;animation:pu 4s ease-in-out infinite}}@keyframes pu{{50%{{transform:scale(1.06);opacity:.7}}}}
-.fl{{animation:fl 5s ease-in-out infinite}}@keyframes fl{{50%{{transform:translateY(-5px)}}}}
-.scan{{animation:sc 3.5s linear infinite}}@keyframes sc{{from{{transform:translateY(0)}}to{{transform:translateY({2*R}px)}}}}
-.blink{{animation:bl 1.6s ease-in-out infinite}}@keyframes bl{{50%{{opacity:.3}}}}
-.caret{{animation:bl 1.1s steps(1) infinite}}"""
-    save("01-header.svg", card(W, H, body, style))
+    style = f""".spin{{transform-origin:{cx}px {cy}px;animation:sp 30s linear infinite}}
+.spin2{{transform-origin:{cx}px {cy}px;animation:sp 18s linear infinite reverse}}@keyframes sp{{to{{transform:rotate(360deg)}}}}
+.pulse{{transform-origin:{cx}px {cy}px;animation:pu 5s ease-in-out infinite}}@keyframes pu{{50%{{transform:scale(1.05);opacity:.06}}}}
+.fl{{animation:fl 6s ease-in-out infinite}}@keyframes fl{{50%{{transform:translateY(-6px)}}}}
+.blink{{animation:bl 1.6s ease-in-out infinite}}@keyframes bl{{50%{{opacity:.35}}}}
+.caret{{animation:tw 2.4s ease-in-out infinite}}@keyframes tw{{50%{{opacity:.25}}}}"""
+    save("01-header.svg", card(W, H, body, style, bg=("#ffffff", "#f3f0ff")))
 
 # ---------- 02 about (chat) ----------
 def about():
-    W = 900; msgs = [("l", "Hey! Quick intro?"), ("r", "Hi, I'm Ganesh, a cybersecurity analyst on contract work."),
-        ("l", "What do you actually do?"), ("r", "I find what's wrong in systems and prove it with evidence."),
-        ("l", "Like what?"), ("r", "Vulnerability scans, threat hunting in Splunk, and automation that cuts audit work 95%."),
-        ("l", "Open to new roles?"), ("r", "Yes: vulnerability management, SOC and security engineering.")]
-    y, out = 104, []
+    W = 900
+    msgs = [("l", "Hey! Quick intro?"), ("r", "Hi, I'm Ganesh, a cybersecurity analyst on contract work."),
+            ("l", "What do you actually do?"), ("r", "I find what's wrong in systems and prove it with evidence."),
+            ("l", "Like what?"), ("r", "Vulnerability scans, threat hunting in Splunk, and automation that cuts audit work 95%."),
+            ("l", "Open to new roles?"), ("r", "Yes: vulnerability management, SOC and security engineering.")]
+    grads = [(LAV, SKY), (SKY, MINT), (LAV, ROSE), (SKY, LAV)]
+    y, out, defs = 98, [], []
     for i, (side, t) in enumerate(msgs):
-        w = len(t) * 7.4 + 30
+        w = len(t) * 7.3 + 32
         x = 30 if side == "l" else W - 30 - w
-        fill, col = ("#1a2230", "#e3e8ef") if side == "l" else (RED if i % 4 == 1 else "#7a1520", "#fff")
-        tail = (f'<path d="M{x+6} {y+34} l-8 6 l14 -4z" fill="{fill}"/>' if side == "l"
-                else f'<path d="M{x+w-6} {y+34} l8 6 l-14 -4z" fill="{fill}"/>')
-        out.append(f'<g class="pop" style="animation-delay:{i*0.35:.2f}s">{tail}<rect x="{x}" y="{y}" width="{w:.0f}" height="38" rx="14" fill="{fill}"/>'
-                   f'<text x="{x+15}" y="{y+24}" font-size="13.5" font-weight="{600 if side=="r" else 500}" fill="{col}">{esc(t)}</text></g>')
+        if side == "l":
+            out.append(f'<g class="pop" style="animation-delay:{i*0.35:.2f}s"><rect x="{x}" y="{y}" width="{w:.0f}" height="38" rx="16" fill="#fff" stroke="{LINE}"/>'
+                       f'<text x="{x+16}" y="{y+24}" font-size="13.5" fill="{INK}">{esc(t)}</text></g>')
+        else:
+            g = grads[(i // 2) % 4]; gid = f"b{i}"
+            defs.append(f'<linearGradient id="{gid}" x1="0" x2="1"><stop offset="0" stop-color="{g[0]}"/><stop offset="1" stop-color="{g[1]}"/></linearGradient>')
+            out.append(f'<g class="pop" style="animation-delay:{i*0.35:.2f}s"><rect x="{x}" y="{y}" width="{w:.0f}" height="38" rx="16" fill="url(#{gid})"/>'
+                       f'<text x="{x+16}" y="{y+24}" font-size="13.5" font-weight="600" fill="#fff">{esc(t)}</text></g>')
         y += 48
-    H = y + 70
-    dots = "".join(f'<circle cx="{52+i*12}" cy="{y+22}" r="4" fill="{MUT}" class="dot" style="animation-delay:{i*0.2}s"/>' for i in range(3))
-    body = f'''<defs><clipPath id="av"><circle cx="46" cy="38" r="18"/></clipPath></defs>
-<rect x="1" y="1" width="{W-2}" height="74" rx="17" fill="#0e141e"/><rect x="1" y="60" width="{W-2}" height="15" fill="#0e141e"/>
-<line x1="1" y1="75" x2="{W-1}" y2="75" stroke="{LINE}"/>
-<image href="{PHOTO}" xlink:href="{PHOTO}" x="28" y="20" width="36" height="36" clip-path="url(#av)"/>
-<circle cx="60" cy="52" r="5" fill="#33e07a" stroke="#0e141e" stroke-width="2"/>
-<text x="78" y="36" font-size="15" font-weight="700" fill="{INK}">Venkataganesh Reddy</text>
-<text x="78" y="55" class="m" font-size="11" fill="#7ee2a0">online · monitoring alerts</text>
-<text x="{W-30}" y="44" class="m" font-size="11" letter-spacing="2" fill="{DIM}" text-anchor="end">01 · ABOUT ME</text>
+    H = y + 66
+    dots = "".join(f'<circle cx="{52+i*12}" cy="{y+22}" r="4" fill="{c}" class="dot" style="animation-delay:{i*0.2}s"/>' for i, c in enumerate([LAV, SKY, MINT]))
+    body = f'''<defs><clipPath id="av"><circle cx="48" cy="40" r="20"/></clipPath>{''.join(defs)}</defs>
+<rect x="1" y="1" width="{W-2}" height="78" rx="21" fill="#fff"/><rect x="1" y="60" width="{W-2}" height="19" fill="#fff"/><line x1="1" y1="79" x2="{W-1}" y2="79" stroke="{LINE}"/>
+<image href="{PHOTO}" xlink:href="{PHOTO}" x="28" y="20" width="40" height="40" clip-path="url(#av)"/>
+<circle cx="64" cy="55" r="6" fill="{MINT}" stroke="#fff" stroke-width="2"/>
+<text x="80" y="37" font-size="15" font-weight="700" fill="{INK}">Venkataganesh Reddy</text>
+<text x="80" y="57" font-size="12" fill="{MINT}">online · usually replies fast</text>
+<rect x="{W-128}" y="26" width="98" height="26" rx="13" fill="{TINT[LAV]}"/><text x="{W-79}" y="43" font-size="11.5" font-weight="700" fill="{LAV}" text-anchor="middle">01 · About me</text>
 {''.join(out)}
-<rect x="30" y="{y+4}" width="66" height="36" rx="14" fill="#1a2230"/>{dots}'''
-    style = """.pop{animation:pp 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pp{0%,100%{transform:none}3%{transform:scale(1.03)}6%{transform:none}}
-.dot{animation:dt 1.2s ease-in-out infinite}@keyframes dt{50%{opacity:.2;transform:translateY(-3px)}}"""
-    save("02-about.svg", card(W, H, body, style))
+<rect x="30" y="{y+4}" width="66" height="36" rx="16" fill="#fff" stroke="{LINE}"/>{dots}'''
+    style = """.pop{animation:pp 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pp{0%,100%{transform:none}3%{transform:scale(1.03)}6%{transform:none}}
+.dot{animation:dt 1.2s ease-in-out infinite}@keyframes dt{50%{opacity:.25;transform:translateY(-3px)}}"""
+    save("02-about.svg", card(W, H, body, style, bg=("#fbfaff", "#f0f9ff")))
 
 # ---------- 03 toolkit ----------
-STACK = [("Vulnerability management", "radar", ["Rapid7 InsightVM", "Nessus", "Qualys", "OpenVAS", "NVD", "CVSS", "CIS Benchmarks"]),
-         ("Detection & response", "shield", ["Splunk", "LogRhythm", "EDR/XDR", "SOAR", "ServiceNow", "MITRE ATT&CK"]),
-         ("Offensive testing", "bug", ["Metasploit", "Burp Suite", "Kali Linux", "OWASP Top 10"]),
-         ("Cloud & identity", "cloud", ["AWS", "Azure", "GCP", "Okta", "Active Directory", "Zero Trust"]),
-         ("Automation & frameworks", "term", ["Python", "PowerShell", "Ansible", "Bash", "NIST", "ISO 27001", "HIPAA"])]
+STACK = [("Vulnerability management", "radar", LAV, ["Rapid7 InsightVM", "Nessus", "Qualys", "OpenVAS", "NVD", "CVSS", "CIS Benchmarks"]),
+         ("Detection & response", "shield", SKY, ["Splunk", "LogRhythm", "EDR/XDR", "SOAR", "ServiceNow", "MITRE ATT&CK"]),
+         ("Offensive testing", "bug", ROSE, ["Metasploit", "Burp Suite", "Kali Linux", "OWASP Top 10"]),
+         ("Cloud & identity", "cloud", MINT, ["AWS", "Azure", "GCP", "Okta", "Active Directory", "Zero Trust"]),
+         ("Automation & frameworks", "term", PEACH, ["Python", "PowerShell", "Ansible", "Bash", "NIST", "ISO 27001", "HIPAA"])]
 def stack():
-    W, y, out = 900, 70, []
-    for gi, (g, ic, items) in enumerate(STACK):
-        out.append(f'{icon(ic, 30, y-14, 16)}<text x="54" y="{y}" class="m" font-size="11.5" letter-spacing="2" fill="{MUT}">{esc(g.upper())}</text>')
-        x, yy = 30, y + 14
+    W, y, out = 900, 74, [label(30, 38, "02", "Toolkit", SKY)]
+    for gi, (g, ic, c, items) in enumerate(STACK):
+        out.append(f'<circle cx="38" cy="{y-5}" r="11" fill="{TINT[c]}"/>{icon(ic, 30, y-13, 16, c)}<text x="58" y="{y}" font-size="13" font-weight="700" fill="{INK}">{esc(g)}</text>')
+        x, yy = 30, y + 12
         for j, t in enumerate(items):
-            w = len(t) * 7.6 + 26
+            w = len(t) * 7.5 + 26
             if x + w > W - 30: x, yy = 30, yy + 38
-            out.append(f'<g class="chip" style="animation-delay:{(gi*7+j)*0.18:.2f}s"><rect x="{x}" y="{yy}" width="{w:.0f}" height="28" rx="8" fill="#101826" stroke="#2a3a4e"/>'
-                       f'<circle cx="{x+12}" cy="{yy+14}" r="3" fill="{RED}"/><text x="{x+21}" y="{yy+18.5}" font-size="13" fill="#dfe4ea">{esc(t)}</text></g>')
+            out.append(f'<g class="chip" style="animation-delay:{(gi*7+j)*0.2:.1f}s"><rect x="{x}" y="{yy}" width="{w:.0f}" height="29" rx="14.5" fill="{TINT[c]}" stroke="{c}" stroke-opacity=".25"/>'
+                       f'<text x="{x+w/2:.0f}" y="{yy+19}" font-size="13" fill="{INK}" text-anchor="middle">{esc(t)}</text></g>')
             x += w + 8
-        y = yy + 64
+        y = yy + 66
     H = y - 18
-    style = """.chip rect{animation:ch 8s ease-in-out infinite}@keyframes ch{0%,100%{stroke:#2a3a4e}4%{stroke:#ff2d3d}10%{stroke:#2a3a4e}}"""
-    save("03-stack.svg", card(W, H, label(30, 36, "02", "Toolkit") + "".join(out), style))
+    style = """.chip{animation:ch 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ch{0%,100%{transform:none}4%{transform:translateY(-2px)}8%{transform:none}}"""
+    save("03-stack.svg", card(W, H, "".join(out), style))
 
 # ---------- 04 stats + languages ----------
 def stats(d):
     W, H = 440, 270
-    rows = [("Total contributions", d["total"]), ("Commits", d["commits"]), ("Pull requests", d["prs"]),
-            ("Issues", d["issues"]), ("Repos created", d["newrepos"])]
-    mx = max(1, max(v for _, v in rows)); out = []
-    for i, (l, v) in enumerate(rows):
-        y = 78 + i * 36; bw = 150 * v / mx
-        out.append(f'<text x="28" y="{y}" font-size="13.5" fill="#c5cdd8">{l}</text><text x="250" y="{y}" font-size="14" font-weight="700" fill="{INK}" text-anchor="end">{v:,}</text>'
-                   f'<rect x="262" y="{y-10}" width="150" height="8" rx="4" fill="#182131"/><rect x="262" y="{y-10}" width="{max(bw,4):.0f}" height="8" rx="4" fill="url(#bar)" class="bar" style="animation-delay:{i*0.2}s"/>')
-    body = f'<defs><linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#9b1726"/><stop offset="1" stop-color="{RED2}"/></linearGradient></defs>' + label(28, 36, "03", "GitHub stats") + "".join(out) + f'<text x="28" y="252" class="m" font-size="10" fill="{DIM}">last 12 months · refreshed {d["updated"]}</text>'
-    style = """.bar{transform-box:fill-box;transform-origin:left;animation:br 6s ease-in-out infinite}@keyframes br{0%,100%{transform:none}50%{transform:scaleX(.92)}}"""
-    save("04-stats.svg", card(W, H, body, style))
+    rows = [("Total contributions", d["total"], LAV), ("Commits", d["commits"], SKY), ("Pull requests", d["prs"], MINT),
+            ("Issues", d["issues"], PEACH), ("Repos created", d["newrepos"], ROSE)]
+    mx = max(1, max(v for _, v, _ in rows)); out = [label(28, 40, "03", "GitHub stats", LAV)]
+    for i, (l, v, c) in enumerate(rows):
+        y = 80 + i * 34; bw = 150 * v / mx
+        out.append(f'<text x="28" y="{y}" font-size="13.5" fill="{MUT}">{l}</text><text x="250" y="{y}" font-size="14" font-weight="800" fill="{INK}" text-anchor="end">{v:,}</text>'
+                   f'<rect x="262" y="{y-10}" width="150" height="9" rx="4.5" fill="{TINT[c]}"/><rect x="262" y="{y-10}" width="{max(bw,6):.0f}" height="9" rx="4.5" fill="{c}" class="bar" style="animation-delay:{i*0.25}s"/>')
+    out.append(f'<text x="28" y="252" class="m" font-size="10" fill="{DIM}">last 12 months · auto-refreshed {d["updated"]}</text>')
+    style = """.bar{transform-box:fill-box;transform-origin:left;animation:br 7s ease-in-out infinite}@keyframes br{0%,100%{transform:none}50%{transform:scaleX(.9)}}"""
+    save("04-stats.svg", card(W, H, "".join(out), style))
 
 def languages(d):
     W, H = 440, 270
     L = sorted(d["langs"].items(), key=lambda kv: -kv[1][0])[:5]; tot = sum(v[0] for _, v in L) or 1
-    cx, cy, r = 110, 150, 62; C = 2 * math.pi * r; off = 0; arcs, leg = [], []
-    pal = [RED, "#ff8a3d", "#ffd166", PINK, "#7a8aa0"]
+    cx, cy, r = 110, 152, 60; C = 2 * math.pi * r; off = 0; arcs, leg = [], []
+    pal = [LAV, SKY, MINT, PEACH, ROSE]
     for i, (n, (sz, col)) in enumerate(L):
         frac = sz / tot; ln = C * frac
-        arcs.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{pal[i]}" stroke-width="18" stroke-dasharray="{max(ln-2,1):.1f} {C:.1f}" stroke-dashoffset="{-off:.1f}" transform="rotate(-90 {cx} {cy})"/>')
-        off += ln
-        y = 92 + i * 32
-        leg.append(f'<rect x="216" y="{y-11}" width="12" height="12" rx="3" fill="{pal[i]}"/><text x="238" y="{y}" font-size="13.5" fill="#dfe4ea">{esc(n)}</text><text x="412" y="{y}" class="m" font-size="12.5" fill="{MUT}" text-anchor="end">{frac*100:.1f}%</text>')
-    body = label(28, 36, "04", "Languages") + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#182131" stroke-width="18"/><g class="rot">{"".join(arcs)}</g><text x="{cx}" y="{cy+5}" font-size="13" font-weight="700" fill="{INK}" text-anchor="middle">{len(d["langs"])} langs</text>' + "".join(leg)
-    style = f".rot{{transform-origin:{cx}px {cy}px;animation:rt 30s linear infinite}}@keyframes rt{{to{{transform:rotate(360deg)}}}}"
+        arcs.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{pal[i]}" stroke-width="20" stroke-dasharray="{max(ln-3,1):.1f} {C:.1f}" stroke-dashoffset="{-off:.1f}" stroke-linecap="round" transform="rotate(-90 {cx} {cy})"/>')
+        off += ln; y = 94 + i * 32
+        leg.append(f'<circle cx="222" cy="{y-5}" r="6" fill="{pal[i]}"/><text x="236" y="{y}" font-size="13.5" fill="{INK}">{esc(n)}</text><text x="412" y="{y}" class="m" font-size="12" fill="{MUT}" text-anchor="end">{frac*100:.1f}%</text>')
+    body = (label(28, 40, "04", "Languages", MINT) + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#f1f0f8" stroke-width="20"/><g class="rot">{"".join(arcs)}</g>'
+            f'<text x="{cx}" y="{cy+2}" font-size="22" font-weight="800" fill="{INK}" text-anchor="middle">{len(d["langs"])}</text><text x="{cx}" y="{cy+20}" font-size="11" fill="{MUT}" text-anchor="middle">languages</text>' + "".join(leg))
+    style = f".rot{{transform-origin:{cx}px {cy}px;animation:rt 40s linear infinite}}@keyframes rt{{to{{transform:rotate(360deg)}}}}"
     save("04-languages.svg", card(W, H, body, style))
-
-# ---------- 05 streak ----------
-def streak(d):
-    W, H = 900, 200; cur, best, active = streaks(d["days"])
-    cols = [(f'{d["total"]:,}', "Total contributions", "last 12 months", "radar"), (str(cur), "Current streak", "days in a row", "fire"), (str(best), "Longest streak", f"{active} active days", "bolt")]
-    out = []
-    for i, (v, t, s, ic) in enumerate(cols):
-        x = 150 + i * 300
-        if i: out.append(f'<line x1="{x-150}" y1="40" x2="{x-150}" y2="{H-40}" stroke="{LINE}"/>')
-        hl = i == 1
-        out.append(f'<circle cx="{x}" cy="78" r="38" fill="none" stroke="{RED if hl else "#2a3a4e"}" stroke-width="{4 if hl else 2}" {"class=\"ring\"" if hl else ""}/>'
-                   f'{icon(ic, x-11, 24, 22, "#ff8a3d" if hl else RED)}'
-                   f'<text x="{x}" y="90" font-size="30" font-weight="800" fill="{INK}" text-anchor="middle" font-style="italic">{v}</text>'
-                   f'<text x="{x}" y="146" font-size="15" font-weight="700" fill="{RED2 if hl else INK}" text-anchor="middle">{t}</text>'
-                   f'<text x="{x}" y="166" class="m" font-size="11" fill="{DIM}" text-anchor="middle">{s}</text>')
-    style = ".ring{stroke-dasharray:200 40;transform-origin:450px 78px;animation:rg 6s linear infinite}@keyframes rg{to{transform:rotate(360deg)}}"
-    save("05-streak.svg", card(W, H, "".join(out), style))
-
-# ---------- 06 contribution radar ----------
-def contributions(d):
-    W, H = 900, 250; days = d["days"]; S, G = 12, 3; X0, Y0 = 50, 64
-    first = dt.date.fromisoformat(days[0][0]); pad = (first.weekday() + 1) % 7
-    mx = max([c for _, c in days] + [1]); cells, months, seen = [], [], set()
-    for i, (ds, c) in enumerate(days):
-        k = i + pad; wk, dy = divmod(k, 7); x, y = X0 + wk * (S + G), Y0 + dy * (S + G)
-        lvl = 0 if c == 0 else min(4, 1 + int(3 * c / mx + .5))
-        cls = f' class="hot" style="animation-delay:{wk*0.11:.2f}s"' if c else ""
-        cells.append(f'<rect x="{x}" y="{y}" width="{S}" height="{S}" rx="3" fill="{HEAT[lvl]}"{cls}><title>{ds}: {c}</title></rect>')
-        dd = dt.date.fromisoformat(ds)
-        if dd.day <= 7 and dy == 0 and (dd.year, dd.month) not in seen:
-            seen.add((dd.year, dd.month)); months.append(f'<text x="{x}" y="{Y0-10}" class="m" font-size="10" fill="{DIM}">{dd.strftime("%b")}</text>')
-    wks = (len(days) + pad + 6) // 7; gx1 = X0 + wks * (S + G)
-    wd = "".join(f'<text x="{X0-10}" y="{Y0+r*(S+G)+10}" class="m" font-size="9.5" fill="{DIM}" text-anchor="end">{n}</text>' for r, n in [(1, "Mon"), (3, "Wed"), (5, "Fri")])
-    leg = "".join(f'<rect x="{770+i*15}" y="{H-36}" width="11" height="11" rx="2" fill="{c}"/>' for i, c in enumerate(HEAT))
-    body = (label(30, 34, "05", "Contribution radar") + f'<text x="{W-30}" y="34" class="m" font-size="11" fill="{MUT}" text-anchor="end">{d["total"]:,} contributions in the last year</text>'
-        + "".join(months) + wd + "".join(cells)
-        + f'<defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="{RED}" stop-opacity="0"/><stop offset="1" stop-color="{RED}" stop-opacity=".35"/></linearGradient></defs>'
-        + f'<g class="sweep"><rect x="{X0-60}" y="{Y0-4}" width="60" height="{7*(S+G)+4}" fill="url(#sw)"/><rect x="{X0-2}" y="{Y0-4}" width="2" height="{7*(S+G)+4}" fill="{RED}"/></g>'
-        + f'<text x="30" y="{H-26}" class="m" font-size="10.5" fill="{DIM}">the scanner sweeps the year; every lit cell is a day of shipped work</text>'
-        + f'<text x="740" y="{H-26}" class="m" font-size="10" fill="{DIM}" text-anchor="end">Less</text>{leg}<text x="852" y="{H-26}" class="m" font-size="10" fill="{DIM}">More</text>')
-    dur = wks * 0.11
-    style = f""".sweep{{animation:swp {dur:.1f}s linear infinite}}@keyframes swp{{from{{transform:translateX(0)}}to{{transform:translateX({gx1-X0+60}px)}}}}
-.hot{{animation:hot {dur:.1f}s linear infinite}}@keyframes hot{{0%{{fill:#fff;filter:drop-shadow(0 0 4px {RED})}}6%,100%{{filter:none}}}}"""
-    save("06-contributions.svg", card(W, H, body, style))
-
-# ---------- 07 activity (60 days) ----------
-def activity(d):
-    W, H = 900, 260; last = d["days"][-60:]; mx = max([c for _, c in last] + [4])
-    X0, X1, Y0, Y1 = 50, 870, 62, 200; n = len(last)
-    pts = [(X0 + i * (X1 - X0) / (n - 1), Y1 - (Y1 - Y0) * c / mx) for i, (_, c) in enumerate(last)]
-    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    grid = "".join(f'<line x1="{X0}" y1="{Y1-(Y1-Y0)*f}" x2="{X1}" y2="{Y1-(Y1-Y0)*f}" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5"/><text x="{X1+6}" y="{Y1-(Y1-Y0)*f+4}" class="m" font-size="9.5" fill="{DIM}">{round(mx*f)}</text>' for f in (.25, .5, .75, 1))
-    ticks = "".join(f'<text x="{pts[i][0]:.0f}" y="{Y1+22}" class="m" font-size="10" fill="{DIM}" text-anchor="middle">{dt.date.fromisoformat(last[i][0]).strftime("%d %b")}</text>' for i in range(0, n, 10))
-    dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{BG}" stroke="{RED2}" stroke-width="2" class="pk"><title>{last[i][0]}: {last[i][1]}</title></circle>' for i, (x, y) in enumerate(pts) if last[i][1])
-    L = 3000
-    body = (label(30, 34, "06", "Activity · last 60 days")
-        + f'<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{RED}" stop-opacity=".45"/><stop offset="1" stop-color="{RED}" stop-opacity="0"/></linearGradient></defs>'
-        + grid + f'<line x1="{X0}" y1="{Y1}" x2="{X1}" y2="{Y1}" stroke="{LINE}"/>'
-        + f'<polygon points="{X0},{Y1} {line} {X1},{Y1}" fill="url(#ar)"/>'
-        + f'<polyline points="{line}" fill="none" stroke="{RED}" stroke-width="2.5" stroke-linejoin="round" class="ln"/>' + dots + ticks)
-    style = f""".ln{{stroke-dasharray:{L};animation:ln 8s ease-in-out infinite}}@keyframes ln{{0%{{stroke-dashoffset:0}}45%{{stroke-dashoffset:-{L}}}45.01%{{stroke-dashoffset:{L}}}90%,100%{{stroke-dashoffset:0}}}}
-.pk{{animation:pk 2s ease-in-out infinite}}@keyframes pk{{50%{{stroke-width:4}}}}"""
-    save("07-activity.svg", card(W, H, body, style))
-
 
 # ---------- 05 impact ----------
 def impact():
-    W, H = 900, 230
-    items = [("20,662", "public records verified", "Civic311 research"), ("95%", "less manual audit work", "Johnson-Lancaster"),
-             ("4", "security engagements", "3 industries"), ("36", "inconsistencies flagged", "evidence-backed")]
-    out = [label(30, 36, "05", "Impact")]
-    for i, (v, t, sub) in enumerate(items):
+    W, H = 900, 236
+    items = [("20,662", "public records verified", "Civic311 research", LAV, "radar"), ("95%", "less manual audit work", "Johnson-Lancaster", SKY, "bolt"),
+             ("4", "security engagements", "across 3 industries", MINT, "shield"), ("36", "inconsistencies flagged", "evidence-backed", PEACH, "spark")]
+    out = [label(30, 40, "05", "Impact", PEACH)]
+    for i, (v, t, sub, c, ic) in enumerate(items):
         x = 30 + i * 213.5
-        out.append(f'<g class="imp" style="animation-delay:{i*0.5}s"><rect x="{x}" y="60" width="199.5" height="140" rx="14" fill="#101826" stroke="#24303f"/>'
-                   f'<rect x="{x}" y="60" width="4" height="140" rx="2" fill="{RED}"/>'
-                   f'<text x="{x+22}" y="112" font-size="38" font-weight="800" font-style="italic" fill="{INK}">{v}</text>'
-                   f'<text x="{x+22}" y="146" font-size="13.5" fill="#dfe4ea">{esc(t)}</text>'
-                   f'<text x="{x+22}" y="172" class="m" font-size="10.5" letter-spacing="1" fill="{DIM}">{esc(sub.upper())}</text></g>')
-    style = ".imp rect:first-child{animation:ip 6s ease-in-out infinite}@keyframes ip{0%,100%{stroke:#24303f}10%{stroke:#ff2d3d}25%{stroke:#24303f}}"
-    save("05-impact.svg", card(W, H, "".join(out), style))
+        out.append(f'<g class="lift" style="animation-delay:{i*0.6}s"><rect x="{x}" y="62" width="199.5" height="146" rx="18" fill="{TINT[c]}"/>'
+                   f'<circle cx="{x+172}" cy="88" r="15" fill="#fff"/>{icon(ic, x+163, 79, 18, c)}'
+                   f'<text x="{x+20}" y="128" font-size="36" font-weight="800" fill="{INK}">{v}</text>'
+                   f'<text x="{x+20}" y="160" font-size="13.5" fill="{INK}">{esc(t)}</text>'
+                   f'<text x="{x+20}" y="184" font-size="11.5" fill="{c}" font-weight="700">{esc(sub)}</text></g>')
+    style = ".lift{animation:lf 7s ease-in-out infinite}@keyframes lf{0%,100%{transform:none}8%{transform:translateY(-4px)}16%{transform:none}}"
+    save("05-impact.svg", card(W, H, "".join(out), style, bg=("#ffffff", "#fffaf3")))
+
+# ---------- 06 recently shipped (auto) ----------
+def ago(iso):
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")); n = dt.datetime.now(dt.timezone.utc); s = (n - t).total_seconds()
+    if s < 3600: return "just now"
+    if s < 86400: return f"{int(s//3600)}h ago"
+    if s < 86400 * 30: return f"{int(s//86400)}d ago"
+    return t.strftime("%b %Y")
+def recent(d):
+    rec = d.get("recent", [])[:4]
+    W = 900; H = 84 + max(1, len(rec)) * 58 + 10
+    out = [label(30, 40, "06", "Recently shipped", ROSE), f'<text x="{W-30}" y="40" font-size="11.5" fill="{DIM}" text-anchor="end">updates automatically from GitHub</text>']
+    cols = [LAV, SKY, MINT, PEACH]
+    for i, r in enumerate(rec):
+        y = 66 + i * 58; c = cols[i % 4]
+        desc = r["desc"] if len(r["desc"]) < 78 else r["desc"][:75] + "…"
+        out.append(f'<g class="row" style="animation-delay:{i*0.5}s"><rect x="30" y="{y}" width="{W-60}" height="48" rx="14" fill="#fff" stroke="{LINE}"/>'
+                   f'<rect x="30" y="{y}" width="6" height="48" rx="3" fill="{c}"/>'
+                   f'<text x="54" y="{y+21}" font-size="14.5" font-weight="700" fill="{INK}">{esc(r["name"])}</text>'
+                   f'<text x="54" y="{y+38}" font-size="12" fill="{MUT}">{esc(desc or "—")}</text>'
+                   + (f'<rect x="{W-200}" y="{y+13}" width="{len(r["lang"])*7.5+30:.0f}" height="22" rx="11" fill="{TINT[c]}"/><circle cx="{W-188}" cy="{y+24}" r="4" fill="{r["color"] or c}"/><text x="{W-178}" y="{y+28}" font-size="11" fill="{INK}">{esc(r["lang"])}</text>' if r["lang"] else "")
+                   + f'<text x="{W-46}" y="{y+28}" class="m" font-size="11" fill="{DIM}" text-anchor="end">{ago(r["pushed"])}</text></g>')
+    style = ".row rect:first-child{animation:rw 8s ease-in-out infinite}@keyframes rw{0%,100%{stroke:#e4e1f3}10%{stroke:#8b5cf6}20%{stroke:#e4e1f3}}"
+    save("06-recent.svg", card(W, H, "".join(out), style))
 
 # ---------- 08 repo cards ----------
-REPOS = [("civic311", "Research", "#ff2d3d", "Independent municipal data-integrity framework: are 20,662 city service-request closures backed by evidence?", ("#ff6b75", "#ff9aa2")),
-         ("clearpath-jobs", "JavaScript", "#f1e05a", "Job-search OS: live postings from 130+ career APIs, an application pipeline and AI-tailored resumes.", ("#ffb15c", "#ffd59a")),
-         ("ganesh_portfolio", "HTML", "#e34c26", "Editorial cybersecurity portfolio: in-page intro video, animated case studies and a web resume.", ("#7fdcc0", "#bff0de")),
-         ("flaskApp", "Python", "#3572A5", "Flask club website with user registration, login sessions and a MySQL backend, ready to deploy.", ("#c9a7ff", "#e6d7ff"))]
+REPOS = [("civic311", "Research", "#8b5cf6", "Independent municipal data-integrity framework: are 20,662 city service-request closures backed by evidence?", ("#ede9fe", "#ddd6fe")),
+         ("clearpath-jobs", "JavaScript", "#f1e05a", "Job-search OS: live postings from 130+ career APIs, an application pipeline and AI-tailored resumes.", ("#e0f2fe", "#bae6fd")),
+         ("ganesh_portfolio", "HTML", "#e34c26", "Editorial cybersecurity portfolio: in-page intro video, animated case studies and a web resume.", ("#dcfce7", "#bbf7d0")),
+         ("flaskApp", "Python", "#3572A5", "Flask club website with user registration, login sessions and a MySQL backend, ready to deploy.", ("#ffedd5", "#fed7aa"))]
 def repos():
     for i, (n, lang, lc, desc, (c1, c2)) in enumerate(REPOS, 1):
         W, H = 440, 176
@@ -340,42 +299,56 @@ def repos():
             if len(cur) + len(w) > 50: lines.append(cur); cur = w
             else: cur = (cur + " " + w).strip()
         lines.append(cur)
-        txt = "".join(f'<text x="24" y="{82+j*19}" font-size="13.5" fill="#2a1d22">{esc(l)}</text>' for j, l in enumerate(lines[:3]))
+        txt = "".join(f'<text x="24" y="{82+j*19}" font-size="13.5" fill="#334155">{esc(l)}</text>' for j, l in enumerate(lines[:3]))
         pw = len(lang) * 7.5 + 30
         svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+10}" viewBox="0 0 {W} {H+10}">
-<style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}.b{{animation:b 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}@keyframes b{{50%{{transform:translate(-14px,10px) scale(1.12)}}}}
+<style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}.b{{animation:b 10s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}@keyframes b{{50%{{transform:translate(-14px,10px) scale(1.12)}}}}
 .ar{{animation:ar 2.4s ease-in-out infinite}}@keyframes ar{{50%{{transform:translate(2px,-2px)}}}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient><clipPath id="c"><rect width="{W}" height="{H}" rx="18"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="url(#g)"/><circle cx="{W-50}" cy="10" r="80" fill="#fff" opacity=".18" class="b"/><circle cx="{W-110}" cy="{H+20}" r="60" fill="#000" opacity=".06" class="b" style="animation-delay:-4s"/></g>
-<path transform="translate(22 24) scale(.85)" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5z" fill="#1d1418"/>
-<text x="48" y="42" font-size="18" font-weight="800" fill="#1d1418">{esc(n)}</text>
-<rect x="{58+len(n)*10.4:.0f}" y="27" width="50" height="20" rx="10" fill="none" stroke="#1d1418" stroke-opacity=".45"/><text x="{83+len(n)*10.4:.0f}" y="41" class="m" font-size="10" fill="#1d1418" text-anchor="middle">Public</text>
-<circle cx="{W-34}" cy="36" r="15" fill="#1d1418"/><g class="ar"><path d="M{W-39} {41} l10 -10 m-7 0 h7 v7" stroke="{c1}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient><clipPath id="c"><rect width="{W}" height="{H}" rx="20"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="url(#g)"/><circle cx="{W-50}" cy="10" r="80" fill="#fff" opacity=".45" class="b"/><circle cx="{W-110}" cy="{H+20}" r="60" fill="#fff" opacity=".3" class="b" style="animation-delay:-5s"/></g>
+<path transform="translate(22 24) scale(.85)" d="M6 2h9l5 5v15H6zm8 1.5V8h4.5z" fill="{INK}"/>
+<text x="48" y="42" font-size="18" font-weight="800" fill="{INK}">{esc(n)}</text>
+<rect x="{58+len(n)*10.4:.0f}" y="27" width="50" height="20" rx="10" fill="#fff" fill-opacity=".7"/><text x="{83+len(n)*10.4:.0f}" y="41" class="m" font-size="10" fill="{INK}" text-anchor="middle">Public</text>
+<circle cx="{W-34}" cy="36" r="15" fill="#fff"/><g class="ar"><path d="M{W-39} 41 l10 -10 m-7 0 h7 v7" stroke="{INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
 {txt}
-<rect x="20" y="{H-42}" width="{pw:.0f}" height="26" rx="13" fill="#1d1418"/><circle cx="34" cy="{H-29}" r="5" fill="{lc}"/><text x="45" y="{H-25}" class="m" font-size="11.5" fill="#fff">{lang}</text>
+<rect x="20" y="{H-42}" width="{pw:.0f}" height="26" rx="13" fill="#fff" fill-opacity=".85"/><circle cx="34" cy="{H-29}" r="5" fill="{lc}"/><text x="45" y="{H-25}" class="m" font-size="11.5" fill="{INK}">{lang}</text>
 </svg>'''
         save(f"08-repo-{i}.svg", svg)
 
-# ---------- 09 links + footer ----------
-LINKS = [("mail", "Email", RED), ("in", "LinkedIn", "#0a66c2"), ("web", "Portfolio", "#ff8a3d"), ("gh", "GitHub", "#e6edf3"), ("doc", "Resume", "#33e07a")]
+# ---------- 09 links + 10 footer ----------
+LINKS = [("mail", "Email", ROSE), ("in", "LinkedIn", "#0a66c2"), ("web", "Portfolio", LAV), ("gh", "GitHub", INK), ("doc", "Resume", MINT)]
 def links():
     for i, (ic, t, c) in enumerate(LINKS, 1):
         W, H = 168, 52
         save(f"09-link-{i}-{t.lower()}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <style>text{{font-family:{SANS}}}.u{{animation:u 3s ease-in-out infinite;transform-box:fill-box;transform-origin:left}}@keyframes u{{0%,100%{{transform:scaleX(.35)}}50%{{transform:scaleX(1)}}}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{BG2}" stroke="{LINE}"/>{icon(ic, 20, 15, 22, c)}
-<text x="54" y="32" font-size="15" font-weight="700" fill="{INK}">{t}</text><rect x="14" y="{H-5}" width="{W-28}" height="3" rx="1.5" fill="{c}" class="u" style="animation-delay:{i*0.3}s"/></svg>''')
+<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="26" fill="#fff" stroke="{LINE}"/><circle cx="31" cy="26" r="16" fill="{c}" fill-opacity=".12"/>{icon(ic, 21, 16, 20, c)}
+<text x="58" y="32" font-size="15" font-weight="700" fill="{INK}">{t}</text><rect x="58" y="{H-11}" width="{W-84}" height="3" rx="1.5" fill="{c}" class="u" style="animation-delay:{i*0.3}s"/></svg>''')
 
 def footer():
-    W, H = 900, 130
-    body = (f'<text x="450" y="60" font-size="26" font-weight="800" font-style="italic" fill="{INK}" text-anchor="middle">Find what\'s wrong. <tspan fill="{RED}">Prove it with evidence.</tspan></text>'
-            f'<text x="450" y="92" class="m" font-size="12" letter-spacing="2" fill="{DIM}" text-anchor="middle">THANKS FOR STOPPING BY · GANESH&lt;/&gt;</text>'
-            f'<rect x="300" y="108" width="300" height="2" rx="1" fill="{RED}" class="ft"/>')
-    save("10-footer.svg", card(W, H, body, ".ft{transform-box:fill-box;transform-origin:center;animation:ft 4s ease-in-out infinite}@keyframes ft{50%{transform:scaleX(.3)}}"))
+    W, H = 900, 140
+    body = (f'<text x="450" y="66" font-size="26" font-weight="800" fill="{INK}" text-anchor="middle">Find what\'s wrong. <tspan fill="url(#brand)">Prove it with evidence.</tspan></text>'
+            f'<text x="450" y="98" font-size="13" fill="{MUT}" text-anchor="middle">Thanks for stopping by ✦ this profile refreshes itself every day</text>'
+            + "".join(f'<circle cx="{390+i*30}" cy="120" r="5" fill="{c}" class="d" style="animation-delay:{i*0.25}s"/>' for i, c in enumerate([LAV, SKY, MINT, PEACH])))
+    save("10-footer.svg", card(W, H, body, ".d{animation:dd 2s ease-in-out infinite}@keyframes dd{50%{transform:translateY(-5px)}}", bg=("#f5f3ff", "#ecfdf5")))
+
+# ---------- README cache-busting ----------
+def stamp_readme():
+    p = REPO / "README.md"
+    if not p.exists(): return
+    s = p.read_text()
+    def sub(m):
+        f = CARDS / m.group(1)
+        if not f.exists(): return m.group(0)
+        h = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+        return f'./profile/cards/{m.group(1)}?v={h}'
+    s2 = re.sub(r'\./profile/cards/([\w.-]+\.svg)(?:\?v=\w+)?', sub, s)
+    if s2 != s: p.write_text(s2)
 
 if __name__ == "__main__":
     d = load()
-    for old in ('05-streak.svg', '06-contributions.svg', '07-activity.svg'):
+    for old in ("05-streak.svg", "06-contributions.svg", "07-activity.svg"):
         (CARDS / old).unlink(missing_ok=True)
-    header(d); about(); stack(); stats(d); languages(d); impact(); repos(); links(); footer()
+    header(d); about(); stack(); stats(d); languages(d); impact(); recent(d); repos(); links(); footer()
+    stamp_readme()
     print("rendered", len(list(CARDS.glob("*.svg"))), "cards ·", d["total"], "contributions")
