@@ -1,40 +1,40 @@
 {
  "followers": 3,
- "repos": 8,
+ "repos": 10,
  "stars": 28,
- "total": 71,
- "commits": 64,
- "prs": 1,
+ "total": 112,
+ "commits": 101,
+ "prs": 3,
  "issues": 0,
- "newrepos": 6,
+ "newrepos": 8,
  "langs": {
   "PowerShell": [
    17992,
    "#012456"
   ],
   "HTML": [
-   407202,
+   446941,
    "#e34c26"
   ],
-  "CSS": [
-   4240,
-   "#663399"
-  ],
   "Python": [
-   33248,
+   84283,
    "#3572A5"
+  ],
+  "CSS": [
+   57393,
+   "#663399"
   ],
   "Batchfile": [
    1273,
    "#C1F12E"
   ],
-  "JavaScript": [
-   122696,
-   "#f1e05a"
-  ],
   "Procfile": [
-   20,
+   40,
    "#3B2F63"
+  ],
+  "JavaScript": [
+   185347,
+   "#f1e05a"
   ]
  },
  "days": [
@@ -1496,45 +1496,49 @@
   ],
   [
    "2026-12-06",
-   34
+   68
+  ],
+  [
+   "2026-12-07",
+   7
   ]
  ],
  "recent": [
   {
-   "name": "ganesh_portfolio",
-   "desc": "Personal portfolio website",
-   "pushed": "2026-12-06T22:31:06Z",
+   "name": "phish-header-analyzer",
+   "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
+   "pushed": "2026-12-07T05:53:52Z",
+   "lang": "CSS",
+   "color": "#663399"
+  },
+  {
+   "name": "vuln-triage",
+   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
+   "pushed": "2026-12-07T05:51:04Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
+  {
+   "name": "Ganeshredd.github.io",
+   "desc": "Personal website: about, links and writing",
+   "pushed": "2026-12-07T01:44:17Z",
    "lang": "HTML",
    "color": "#e34c26"
   },
   {
    "name": "flaskApp",
    "desc": "",
-   "pushed": "2026-12-06T10:45:29Z",
+   "pushed": "2026-12-06T22:49:26Z",
    "lang": "PowerShell",
    "color": "#012456"
   },
   {
-   "name": "Ganeshredd.github.io",
-   "desc": "Personal website: about, links and writing",
-   "pushed": "2026-12-06T09:02:05Z",
+   "name": "ganesh_portfolio",
+   "desc": "Personal portfolio website",
+   "pushed": "2026-12-06T22:31:06Z",
    "lang": "HTML",
    "color": "#e34c26"
-  },
-  {
-   "name": "civic311",
-   "desc": "Independent municipal data integrity and closure verification framework",
-   "pushed": "2026-12-06T09:01:36Z",
-   "lang": "",
-   "color": "#999"
-  },
-  {
-   "name": "clearpath-jobs",
-   "desc": "",
-   "pushed": "2026-03-20T01:21:06Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
   }
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
