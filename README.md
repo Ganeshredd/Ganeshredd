@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/04-stats.svg?v=91550988" width="49%" alt="GitHub stats" />
+  <img src="./profile/cards/04-stats.svg?v=0046c1fd" width="49%" alt="GitHub stats" />
   <img src="./profile/cards/04-languages.svg?v=8613cf04" width="49%" alt="Most used languages" />
 </p>
 
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/06-recent.svg?v=fcb64b84" width="100%" alt="Recently shipped: my most recently updated repositories" />
+  <img src="./profile/cards/06-recent.svg?v=6205ffce" width="100%" alt="Recently shipped: my most recently updated repositories" />
 </p>
 
 <p align="center">

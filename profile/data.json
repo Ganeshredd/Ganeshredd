@@ -1505,22 +1505,26 @@
   [
    "2026-12-08",
    0
+  ],
+  [
+   "2026-12-09",
+   0
   ]
  ],
  "recent": [
+  {
+   "name": "vuln-triage",
+   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
+   "pushed": "2026-12-09T00:10:17Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
   {
    "name": "phish-header-analyzer",
    "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
    "pushed": "2026-12-07T05:53:52Z",
    "lang": "CSS",
    "color": "#663399"
-  },
-  {
-   "name": "vuln-triage",
-   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-07T05:51:04Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
   },
   {
    "name": "Ganeshredd.github.io",
@@ -1544,5 +1548,5 @@
    "color": "#e34c26"
   }
  ],
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }
