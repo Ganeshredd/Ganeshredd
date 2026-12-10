@@ -1,23 +1,23 @@
 {
  "followers": 3,
- "repos": 10,
+ "repos": 11,
  "stars": 28,
- "total": 112,
- "commits": 101,
+ "total": 120,
+ "commits": 108,
  "prs": 3,
  "issues": 0,
- "newrepos": 8,
+ "newrepos": 9,
  "langs": {
   "PowerShell": [
    17992,
    "#012456"
   ],
   "HTML": [
-   446941,
+   508752,
    "#e34c26"
   ],
   "Python": [
-   84283,
+   107697,
    "#3572A5"
   ],
   "CSS": [
@@ -33,7 +33,7 @@
    "#3B2F63"
   ],
   "JavaScript": [
-   185347,
+   186490,
    "#f1e05a"
   ]
  },
@@ -1509,13 +1509,31 @@
   [
    "2026-12-09",
    0
+  ],
+  [
+   "2026-12-10",
+   8
   ]
  ],
  "recent": [
   {
+   "name": "clearpath-jobs",
+   "desc": "",
+   "pushed": "2026-12-10T08:43:11Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
+  {
+   "name": "caravan-agents",
+   "desc": "Testbed: one AI agent per traveler plans a group trip. Compare coordination rules, attack agents with hidden instructions, audit actions via hash-chained receipts.",
+   "pushed": "2026-12-10T08:38:17Z",
+   "lang": "HTML",
+   "color": "#e34c26"
+  },
+  {
    "name": "vuln-triage",
    "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-09T00:10:17Z",
+   "pushed": "2026-12-10T04:17:25Z",
    "lang": "JavaScript",
    "color": "#f1e05a"
   },
@@ -1532,21 +1550,7 @@
    "pushed": "2026-12-07T01:44:17Z",
    "lang": "HTML",
    "color": "#e34c26"
-  },
-  {
-   "name": "flaskApp",
-   "desc": "",
-   "pushed": "2026-12-06T22:49:26Z",
-   "lang": "PowerShell",
-   "color": "#012456"
-  },
-  {
-   "name": "ganesh_portfolio",
-   "desc": "Personal portfolio website",
-   "pushed": "2026-12-06T22:31:06Z",
-   "lang": "HTML",
-   "color": "#e34c26"
   }
  ],
- "updated": "2026-12-09"
+ "updated": "2026-12-10"
 }
