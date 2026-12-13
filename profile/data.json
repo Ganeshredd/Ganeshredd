@@ -39,34 +39,6 @@
  },
  "days": [
   [
-   "2025-12-07",
-   0
-  ],
-  [
-   "2025-12-08",
-   0
-  ],
-  [
-   "2025-12-09",
-   0
-  ],
-  [
-   "2025-12-10",
-   0
-  ],
-  [
-   "2025-12-11",
-   0
-  ],
-  [
-   "2025-12-12",
-   0
-  ],
-  [
-   "2025-12-13",
-   0
-  ],
-  [
    "2025-12-14",
    0
   ],
@@ -1521,13 +1493,17 @@
   [
    "2026-12-12",
    0
+  ],
+  [
+   "2026-12-13",
+   0
   ]
  ],
  "recent": [
   {
    "name": "vuln-triage",
    "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-11T06:40:53Z",
+   "pushed": "2026-12-13T05:16:57Z",
    "lang": "JavaScript",
    "color": "#f1e05a"
   },
@@ -1560,5 +1536,5 @@
    "color": "#e34c26"
   }
  ],
- "updated": "2026-12-12"
+ "updated": "2026-12-13"
 }
