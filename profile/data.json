@@ -2,8 +2,8 @@
  "followers": 3,
  "repos": 11,
  "stars": 28,
- "total": 120,
- "commits": 108,
+ "total": 133,
+ "commits": 121,
  "prs": 3,
  "issues": 0,
  "newrepos": 9,
@@ -13,7 +13,7 @@
    "#012456"
   ],
   "HTML": [
-   508752,
+   512717,
    "#e34c26"
   ],
   "Python": [
@@ -1508,10 +1508,24 @@
   ],
   [
    "2026-12-16",
-   0
+   13
   ]
  ],
  "recent": [
+  {
+   "name": "ganesh_portfolio",
+   "desc": "Personal portfolio website",
+   "pushed": "2026-12-16T07:18:27Z",
+   "lang": "HTML",
+   "color": "#e34c26"
+  },
+  {
+   "name": "Ganeshredd.github.io",
+   "desc": "Personal website: about, links and writing",
+   "pushed": "2026-12-16T06:49:58Z",
+   "lang": "HTML",
+   "color": "#e34c26"
+  },
   {
    "name": "vuln-triage",
    "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
@@ -1530,20 +1544,6 @@
    "name": "caravan-agents",
    "desc": "Testbed: one AI agent per traveler plans a group trip. Compare coordination rules, attack agents with hidden instructions, audit actions via hash-chained receipts.",
    "pushed": "2026-12-10T08:38:17Z",
-   "lang": "HTML",
-   "color": "#e34c26"
-  },
-  {
-   "name": "phish-header-analyzer",
-   "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
-   "pushed": "2026-12-07T05:53:52Z",
-   "lang": "CSS",
-   "color": "#663399"
-  },
-  {
-   "name": "Ganeshredd.github.io",
-   "desc": "Personal website: about, links and writing",
-   "pushed": "2026-12-07T01:44:17Z",
    "lang": "HTML",
    "color": "#e34c26"
   }
