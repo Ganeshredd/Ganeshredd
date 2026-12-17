@@ -2,9 +2,9 @@
  "followers": 3,
  "repos": 11,
  "stars": 28,
- "total": 133,
- "commits": 121,
- "prs": 3,
+ "total": 137,
+ "commits": 124,
+ "prs": 4,
  "issues": 0,
  "newrepos": 9,
  "langs": {
@@ -13,11 +13,11 @@
    "#012456"
   ],
   "HTML": [
-   512717,
+   527331,
    "#e34c26"
   ],
   "Python": [
-   107697,
+   142330,
    "#3572A5"
   ],
   "CSS": [
@@ -33,7 +33,7 @@
    "#3B2F63"
   ],
   "JavaScript": [
-   186490,
+   188295,
    "#f1e05a"
   ]
  },
@@ -1509,9 +1509,27 @@
   [
    "2026-12-16",
    13
+  ],
+  [
+   "2026-12-17",
+   4
   ]
  ],
  "recent": [
+  {
+   "name": "civic311",
+   "desc": "Independent municipal data integrity and closure verification framework",
+   "pushed": "2026-12-17T07:30:13Z",
+   "lang": "Python",
+   "color": "#3572A5"
+  },
+  {
+   "name": "vuln-triage",
+   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
+   "pushed": "2026-12-16T21:49:42Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
   {
    "name": "ganesh_portfolio",
    "desc": "Personal portfolio website",
@@ -1527,26 +1545,12 @@
    "color": "#e34c26"
   },
   {
-   "name": "vuln-triage",
-   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-13T05:16:57Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
-  },
-  {
    "name": "clearpath-jobs",
    "desc": "",
    "pushed": "2026-12-10T08:43:11Z",
    "lang": "JavaScript",
    "color": "#f1e05a"
-  },
-  {
-   "name": "caravan-agents",
-   "desc": "Testbed: one AI agent per traveler plans a group trip. Compare coordination rules, attack agents with hidden instructions, audit actions via hash-chained receipts.",
-   "pushed": "2026-12-10T08:38:17Z",
-   "lang": "HTML",
-   "color": "#e34c26"
   }
  ],
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }
