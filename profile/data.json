@@ -1513,22 +1513,26 @@
   [
    "2026-12-17",
    4
+  ],
+  [
+   "2026-12-18",
+   0
   ]
  ],
  "recent": [
+  {
+   "name": "vuln-triage",
+   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
+   "pushed": "2026-12-17T18:29:51Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
   {
    "name": "civic311",
    "desc": "Independent municipal data integrity and closure verification framework",
    "pushed": "2026-12-17T07:30:13Z",
    "lang": "Python",
    "color": "#3572A5"
-  },
-  {
-   "name": "vuln-triage",
-   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-16T21:49:42Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
   },
   {
    "name": "ganesh_portfolio",
@@ -1552,5 +1556,5 @@
    "color": "#f1e05a"
   }
  ],
- "updated": "2026-12-17"
+ "updated": "2026-12-18"
 }
