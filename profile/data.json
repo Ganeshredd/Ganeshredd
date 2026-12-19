@@ -1,12 +1,12 @@
 {
  "followers": 3,
- "repos": 15,
+ "repos": 17,
  "stars": 28,
- "total": 150,
- "commits": 127,
+ "total": 157,
+ "commits": 132,
  "prs": 10,
  "issues": 0,
- "newrepos": 13,
+ "newrepos": 15,
  "langs": {
   "PowerShell": [
    17992,
@@ -17,7 +17,7 @@
    "#e34c26"
   ],
   "Python": [
-   142330,
+   157325,
    "#3572A5"
   ],
   "CSS": [
@@ -1516,14 +1516,28 @@
   ],
   [
    "2026-12-18",
-   9
+   14
   ],
   [
    "2026-12-19",
-   4
+   6
   ]
  ],
  "recent": [
+  {
+   "name": "csv-fieldcheck",
+   "desc": "Validate CSV exports locally: malformed rows, duplicate headers and IDs, required fields, and privacy-conscious JSON reports.",
+   "pushed": "2026-12-19T03:04:40Z",
+   "lang": "Python",
+   "color": "#3572A5"
+  },
+  {
+   "name": "folderproof",
+   "desc": "Local, dependency-free folder integrity snapshots. Compare backups and detect added, removed or changed files with SHA-256.",
+   "pushed": "2026-12-19T03:04:38Z",
+   "lang": "Python",
+   "color": "#3572A5"
+  },
   {
    "name": "phish-header-analyzer",
    "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
@@ -1544,20 +1558,6 @@
    "pushed": "2026-12-17T07:30:13Z",
    "lang": "Python",
    "color": "#3572A5"
-  },
-  {
-   "name": "ganesh_portfolio",
-   "desc": "Personal portfolio website",
-   "pushed": "2026-12-16T07:18:27Z",
-   "lang": "HTML",
-   "color": "#e34c26"
-  },
-  {
-   "name": "Ganeshredd.github.io",
-   "desc": "Personal website: about, links and writing",
-   "pushed": "2026-12-16T06:49:58Z",
-   "lang": "HTML",
-   "color": "#e34c26"
   }
  ],
  "updated": "2026-12-19"
