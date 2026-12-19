@@ -15,6 +15,8 @@ I am a PhD student in Information Technology focused on information security, di
 | [vuln-triage](https://github.com/Ganeshredd/vuln-triage) | Prioritizes vulnerability scan findings using CISA KEV, EPSS and CVSS. | [Dashboard](https://ganeshredd.github.io/vuln-triage/) |
 | [phish-header-analyzer](https://github.com/Ganeshredd/phish-header-analyzer) | Offline email-header triage with explainable authentication and identity signals. | [Dashboard](https://ganeshredd.github.io/phish-header-analyzer/) |
 | [Civic311](https://github.com/Ganeshredd/civic311) | Public-sector service-record integrity and closure-verification research. | [Research prototype](https://github.com/Ganeshredd/civic311/tree/main/verification) |
+| [FolderProof](https://github.com/Ganeshredd/folderproof) | Local SHA-256 folder snapshots and backup comparisons. | [Quick start](https://github.com/Ganeshredd/folderproof#quick-start) |
+| [CSV FieldCheck](https://github.com/Ganeshredd/csv-fieldcheck) | Validate CSV exports before importing or automating them. | [Quick start](https://github.com/Ganeshredd/csv-fieldcheck#quick-start) |
 
 Feedback, reproducible bug reports and suggestions are welcome. If a tool is useful in your work, consider starring its repository or following this profile for future updates.
 
