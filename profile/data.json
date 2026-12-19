@@ -1,12 +1,12 @@
 {
  "followers": 3,
- "repos": 11,
+ "repos": 15,
  "stars": 28,
- "total": 137,
- "commits": 124,
- "prs": 4,
+ "total": 150,
+ "commits": 127,
+ "prs": 10,
  "issues": 0,
- "newrepos": 9,
+ "newrepos": 13,
  "langs": {
   "PowerShell": [
    17992,
@@ -1516,14 +1516,25 @@
   ],
   [
    "2026-12-18",
-   0
+   9
+  ],
+  [
+   "2026-12-19",
+   4
   ]
  ],
  "recent": [
   {
+   "name": "phish-header-analyzer",
+   "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
+   "pushed": "2026-12-19T03:00:11Z",
+   "lang": "CSS",
+   "color": "#663399"
+  },
+  {
    "name": "vuln-triage",
    "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-17T18:29:51Z",
+   "pushed": "2026-12-19T03:00:10Z",
    "lang": "JavaScript",
    "color": "#f1e05a"
   },
@@ -1547,14 +1558,7 @@
    "pushed": "2026-12-16T06:49:58Z",
    "lang": "HTML",
    "color": "#e34c26"
-  },
-  {
-   "name": "clearpath-jobs",
-   "desc": "",
-   "pushed": "2026-12-10T08:43:11Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
   }
  ],
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }

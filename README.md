@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ganeshredd.github.io/"><img src="./profile/cards/01-header.svg?v=8d5c2914" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
+  <a href="https://ganeshredd.github.io/"><img src="./profile/cards/01-header.svg?v=22891659" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
 </p>
 
 <p align="center">
@@ -25,12 +25,12 @@ Feedback, reproducible bug reports and suggestions are welcome. If a tool is use
 </p>
 
 <p align="center">
-  <img src="./profile/cards/04-stats.svg?v=b8257ac6" width="49%" alt="GitHub stats" />
+  <img src="./profile/cards/04-stats.svg?v=e2d62f3d" width="49%" alt="GitHub stats" />
   <img src="./profile/cards/04-languages.svg?v=cb37a470" width="49%" alt="Most used languages" />
 </p>
 
 <p align="center">
-  <img src="./profile/cards/06-recent.svg?v=ef8048a9" width="100%" alt="Recently shipped: my most recently updated repositories" />
+  <img src="./profile/cards/06-recent.svg?v=f0235eca" width="100%" alt="Recently shipped: my most recently updated repositories" />
 </p>
 
 <p align="center">
