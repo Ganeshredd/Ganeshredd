@@ -131,7 +131,7 @@ def header(d):
         st.append(f'<rect x="{x}" y="292" width="98" height="58" rx="14" fill="{TINT[c]}"/>'
                   f'<text x="{x+14}" y="322" font-size="22" font-weight="800" fill="{INK}">{v:,}</text>'
                   f'<text x="{x+14}" y="340" font-size="11" fill="{MUT}">{l}</text>')
-    info = [("pin", "Tampa, FL · open to relocate", ROSE), ("cap", "Doctorate in Cybersecurity · University of the Cumberlands", LAV),
+    info = [("pin", "Tampa, FL · open to relocate", ROSE), ("cap", "Ph.D. student · Information Technology", LAV),
             ("bolt", "Focus: vulnerability mgmt · threat hunting · automation", PEACH)]
     inf = "".join(f'{icon(n, 430, 200+i*26, 15, c)}<text x="454" y="{212+i*26}" font-size="14" fill="{MUT}">{esc(t)}</text>' for i, (n, t, c) in enumerate(info))
     body = f'''
