@@ -1,14 +1,24 @@
 <p align="center">
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/01-header.svg?v=8d5c2914" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
+  <a href="https://ganeshredd.github.io/"><img src="./profile/cards/01-header.svg?v=8d5c2914" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
 </p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=Ganeshredd&label=PROFILE%20VIEWS&color=8B5CF6&style=flat-square" alt="Profile views" />
 </p>
 
-<p align="center">
-  <img src="./profile/cards/02-about.svg?v=80b5bd5b" width="100%" alt="About me, as a chat" />
-</p>
+## Cybersecurity research and practical Python tools
+
+I am a PhD student in Information Technology focused on information security, digital trust and security automation. This profile brings together research prototypes and practical security tools with reproducible examples.
+
+| Project | What it does | Try it |
+| --- | --- | --- |
+| [vuln-triage](https://github.com/Ganeshredd/vuln-triage) | Prioritizes vulnerability scan findings using CISA KEV, EPSS and CVSS. | [Dashboard](https://ganeshredd.github.io/vuln-triage/) |
+| [phish-header-analyzer](https://github.com/Ganeshredd/phish-header-analyzer) | Offline email-header triage with explainable authentication and identity signals. | [Dashboard](https://ganeshredd.github.io/phish-header-analyzer/) |
+| [Civic311](https://github.com/Ganeshredd/civic311) | Public-sector service-record integrity and closure-verification research. | [Research prototype](https://github.com/Ganeshredd/civic311/tree/main/verification) |
+
+Feedback, reproducible bug reports and suggestions are welcome. If a tool is useful in your work, consider starring its repository or following this profile for future updates.
+
+[Portfolio](https://ganeshredd.github.io/) · [Open-source contributions](https://github.com/pulls?q=is%3Apr+author%3AGaneshredd) · [LinkedIn](https://www.linkedin.com/in/ganesh-reddy34/)
 
 <p align="center">
   <img src="./profile/cards/03-stack.svg?v=9a8a35e8" width="100%" alt="Security toolkit" />
@@ -17,10 +27,6 @@
 <p align="center">
   <img src="./profile/cards/04-stats.svg?v=b8257ac6" width="49%" alt="GitHub stats" />
   <img src="./profile/cards/04-languages.svg?v=cb37a470" width="49%" alt="Most used languages" />
-</p>
-
-<p align="center">
-  <img src="./profile/cards/05-impact.svg?v=6f4ed1cf" width="100%" alt="Impact: 20,662 records verified, 95% less manual audit work, 4 security engagements, 36 inconsistencies flagged" />
 </p>
 
 <p align="center">
@@ -37,7 +43,7 @@
 <p align="center">
   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venkataganeshreddyannapureddy@gmail.com"><img src="./profile/cards/09-link-1-email.svg?v=1197e6d4" width="18.5%" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/ganesh-reddy34/"><img src="./profile/cards/09-link-2-linkedin.svg?v=34cad075" width="18.5%" alt="LinkedIn" /></a>
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/09-link-3-portfolio.svg?v=fb02e1b8" width="18.5%" alt="Portfolio" /></a>
+  <a href="https://ganeshredd.github.io/"><img src="./profile/cards/09-link-3-portfolio.svg?v=fb02e1b8" width="18.5%" alt="Portfolio" /></a>
   <a href="https://github.com/Ganeshredd"><img src="./profile/cards/09-link-4-github.svg?v=ff55daf8" width="18.5%" alt="GitHub" /></a>
   <a href="https://ganeshredd.github.io/ganesh_portfolio/resume.html"><img src="./profile/cards/09-link-5-resume.svg?v=2a26139b" width="18.5%" alt="Resume" /></a>
 </p>
