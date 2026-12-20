@@ -17,7 +17,7 @@
    "#e34c26"
   ],
   "Python": [
-   157325,
+   157305,
    "#3572A5"
   ],
   "CSS": [
@@ -38,34 +38,6 @@
   ]
  },
  "days": [
-  [
-   "2025-12-14",
-   0
-  ],
-  [
-   "2025-12-15",
-   0
-  ],
-  [
-   "2025-12-16",
-   0
-  ],
-  [
-   "2025-12-17",
-   0
-  ],
-  [
-   "2025-12-18",
-   0
-  ],
-  [
-   "2025-12-19",
-   0
-  ],
-  [
-   "2025-12-20",
-   0
-  ],
   [
    "2025-12-21",
    0
@@ -1521,9 +1493,20 @@
   [
    "2026-12-19",
    12
+  ],
+  [
+   "2026-12-20",
+   0
   ]
  ],
  "recent": [
+  {
+   "name": "vuln-triage",
+   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
+   "pushed": "2026-12-19T17:41:30Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
   {
    "name": "csv-fieldcheck",
    "desc": "Validate CSV exports locally: malformed rows, duplicate headers and IDs, required fields, and privacy-conscious JSON reports.",
@@ -1546,13 +1529,6 @@
    "color": "#663399"
   },
   {
-   "name": "vuln-triage",
-   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-19T03:00:10Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
-  },
-  {
    "name": "civic311",
    "desc": "Independent municipal data integrity and closure verification framework",
    "pushed": "2026-12-17T07:30:13Z",
@@ -1560,5 +1536,5 @@
    "color": "#3572A5"
   }
  ],
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }
