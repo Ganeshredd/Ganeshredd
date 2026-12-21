@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/01-header.svg?v=7aa4b0e4" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
+  <a href="https://ganeshredd.github.io/ganesh_portfolio/"><img src="./profile/cards/01-header.svg?v=b19351d7" width="100%" alt="Venkataganesh Reddy Annapureddy — Cybersecurity Analyst · Security Researcher" /></a>
 </p>
 
 [Portfolio](https://ganeshredd.github.io/ganesh_portfolio/) · [LinkedIn](https://www.linkedin.com/in/ganesh-reddy34/) · [Open-source contributions](https://github.com/search?q=author%3AGaneshredd+is%3Apr+is%3Amerged&type=pullrequests)
