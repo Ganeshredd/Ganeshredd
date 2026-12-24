@@ -1,19 +1,19 @@
 {
  "followers": 3,
- "repos": 22,
+ "repos": 25,
  "stars": 28,
- "total": 202,
- "commits": 153,
- "prs": 29,
+ "total": 242,
+ "commits": 182,
+ "prs": 37,
  "issues": 0,
- "newrepos": 20,
+ "newrepos": 23,
  "langs": {
   "PowerShell": [
    17992,
    "#012456"
   ],
   "HTML": [
-   527331,
+   583182,
    "#e34c26"
   ],
   "Python": [
@@ -1504,14 +1504,25 @@
   ],
   [
    "2026-12-22",
-   21
+   42
   ],
   [
    "2026-12-23",
-   6
+   23
+  ],
+  [
+   "2026-12-24",
+   2
   ]
  ],
  "recent": [
+  {
+   "name": "Ganeshredd.github.io",
+   "desc": "Personal website: about, links and writing",
+   "pushed": "2026-12-24T00:12:23Z",
+   "lang": "HTML",
+   "color": "#e34c26"
+  },
   {
    "name": "vuln-triage",
    "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
@@ -1539,14 +1550,7 @@
    "pushed": "2026-12-19T03:00:11Z",
    "lang": "CSS",
    "color": "#663399"
-  },
-  {
-   "name": "civic311",
-   "desc": "Independent municipal data integrity and closure verification framework",
-   "pushed": "2026-12-17T07:30:13Z",
-   "lang": "Python",
-   "color": "#3572A5"
   }
  ],
- "updated": "2026-12-23"
+ "updated": "2026-12-24"
 }
