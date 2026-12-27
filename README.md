@@ -18,5 +18,3 @@ When a city marks a service request as closed, what do the work orders show? Civ
 | --- | --- |
 | [vuln-triage](https://github.com/Ganeshredd/vuln-triage) | Prioritize fixes using severity, exploitation likelihood and evidence of active exploitation. |
 | [phish-header-analyzer](https://github.com/Ganeshredd/phish-header-analyzer) | Inspect email authentication results, lookalike domains and unexpected reply addresses. |
-| [FolderProof](https://github.com/Ganeshredd/folderproof) | Compare folder contents before and after a backup using local SHA-256 hashes. |
-| [CSV FieldCheck](https://github.com/Ganeshredd/csv-fieldcheck) | Find missing columns and duplicate identifiers without including cell values in reports. |
