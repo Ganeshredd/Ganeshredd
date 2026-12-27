@@ -1,19 +1,19 @@
 {
  "followers": 3,
- "repos": 25,
+ "repos": 26,
  "stars": 28,
- "total": 246,
- "commits": 186,
+ "total": 251,
+ "commits": 190,
  "prs": 37,
  "issues": 0,
- "newrepos": 23,
+ "newrepos": 24,
  "langs": {
   "PowerShell": [
    17992,
    "#012456"
   ],
   "HTML": [
-   545185,
+   548573,
    "#e34c26"
   ],
   "Python": [
@@ -33,7 +33,7 @@
    "#3B2F63"
   ],
   "JavaScript": [
-   188295,
+   202124,
    "#f1e05a"
   ]
  },
@@ -1496,10 +1496,17 @@
   ],
   [
    "2026-12-27",
-   0
+   5
   ]
  ],
  "recent": [
+  {
+   "name": "scrub-before-share",
+   "desc": "Share the context, not the secrets. Local-first text redaction for logs, support tickets, and messages. Browser + CLI, zero dependencies.",
+   "pushed": "2026-12-27T17:45:31Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
   {
    "name": "Ganeshredd.github.io",
    "desc": "Personal website: about, links and writing",
@@ -1527,13 +1534,6 @@
    "pushed": "2026-12-19T03:04:38Z",
    "lang": "Python",
    "color": "#3572A5"
-  },
-  {
-   "name": "phish-header-analyzer",
-   "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
-   "pushed": "2026-12-19T03:00:11Z",
-   "lang": "CSS",
-   "color": "#663399"
   }
  ],
  "updated": "2026-12-27"
