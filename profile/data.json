@@ -1,23 +1,23 @@
 {
  "followers": 3,
- "repos": 26,
+ "repos": 25,
  "stars": 28,
- "total": 251,
- "commits": 190,
- "prs": 37,
+ "total": 210,
+ "commits": 146,
+ "prs": 41,
  "issues": 0,
- "newrepos": 24,
+ "newrepos": 23,
  "langs": {
   "PowerShell": [
    17992,
    "#012456"
   ],
   "HTML": [
-   548573,
+   465969,
    "#e34c26"
   ],
   "Python": [
-   157305,
+   142310,
    "#3572A5"
   ],
   "CSS": [
@@ -29,11 +29,11 @@
    "#C1F12E"
   ],
   "Procfile": [
-   40,
+   20,
    "#3B2F63"
   ],
   "JavaScript": [
-   202124,
+   64456,
    "#f1e05a"
   ]
  },
@@ -360,11 +360,11 @@
   ],
   [
    "2026-03-18",
-   9
+   0
   ],
   [
    "2026-03-19",
-   28
+   0
   ],
   [
    "2026-03-20",
@@ -1428,7 +1428,7 @@
   ],
   [
    "2026-12-10",
-   8
+   6
   ],
   [
    "2026-12-11",
@@ -1460,11 +1460,11 @@
   ],
   [
    "2026-12-18",
-   18
+   14
   ],
   [
    "2026-12-19",
-   12
+   10
   ],
   [
    "2026-12-20",
@@ -1496,17 +1496,14 @@
   ],
   [
    "2026-12-27",
-   5
+   3
+  ],
+  [
+   "2026-12-28",
+   6
   ]
  ],
  "recent": [
-  {
-   "name": "scrub-before-share",
-   "desc": "Share the context, not the secrets. Local-first text redaction for logs, support tickets, and messages. Browser + CLI, zero dependencies.",
-   "pushed": "2026-12-27T17:45:31Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
-  },
   {
    "name": "Ganeshredd.github.io",
    "desc": "Personal website: about, links and writing",
@@ -1522,19 +1519,26 @@
    "color": "#f1e05a"
   },
   {
-   "name": "csv-fieldcheck",
-   "desc": "Validate CSV exports locally: malformed rows, duplicate headers and IDs, required fields, and privacy-conscious JSON reports.",
-   "pushed": "2026-12-19T03:04:40Z",
+   "name": "phish-header-analyzer",
+   "desc": "Paste raw email headers, get a plain-English phishing verdict: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks, delivery route. Offline web app + Python CLI.",
+   "pushed": "2026-12-19T03:00:11Z",
+   "lang": "CSS",
+   "color": "#663399"
+  },
+  {
+   "name": "civic311",
+   "desc": "Independent municipal data integrity and closure verification framework",
+   "pushed": "2026-12-17T07:30:13Z",
    "lang": "Python",
    "color": "#3572A5"
   },
   {
-   "name": "folderproof",
-   "desc": "Local, dependency-free folder integrity snapshots. Compare backups and detect added, removed or changed files with SHA-256.",
-   "pushed": "2026-12-19T03:04:38Z",
-   "lang": "Python",
-   "color": "#3572A5"
+   "name": "ganesh_portfolio",
+   "desc": "Personal portfolio website",
+   "pushed": "2026-12-16T07:18:27Z",
+   "lang": "HTML",
+   "color": "#e34c26"
   }
  ],
- "updated": "2026-12-27"
+ "updated": "2026-12-28"
 }
