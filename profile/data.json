@@ -2,9 +2,9 @@
  "followers": 3,
  "repos": 25,
  "stars": 28,
- "total": 210,
- "commits": 146,
- "prs": 41,
+ "total": 214,
+ "commits": 149,
+ "prs": 42,
  "issues": 0,
  "newrepos": 23,
  "langs": {
@@ -1500,10 +1500,21 @@
   ],
   [
    "2026-12-28",
-   6
+   10
+  ],
+  [
+   "2026-12-29",
+   0
   ]
  ],
  "recent": [
+  {
+   "name": "civic311",
+   "desc": "Independent municipal data integrity and closure verification framework",
+   "pushed": "2026-12-28T17:06:48Z",
+   "lang": "Python",
+   "color": "#3572A5"
+  },
   {
    "name": "Ganeshredd.github.io",
    "desc": "Personal website: about, links and writing",
@@ -1526,13 +1537,6 @@
    "color": "#663399"
   },
   {
-   "name": "civic311",
-   "desc": "Independent municipal data integrity and closure verification framework",
-   "pushed": "2026-12-17T07:30:13Z",
-   "lang": "Python",
-   "color": "#3572A5"
-  },
-  {
    "name": "ganesh_portfolio",
    "desc": "Personal portfolio website",
    "pushed": "2026-12-16T07:18:27Z",
@@ -1540,5 +1544,5 @@
    "color": "#e34c26"
   }
  ],
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
