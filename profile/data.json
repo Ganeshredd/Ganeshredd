@@ -1505,9 +1505,20 @@
   [
    "2026-12-29",
    0
+  ],
+  [
+   "2026-12-30",
+   0
   ]
  ],
  "recent": [
+  {
+   "name": "vuln-triage",
+   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
+   "pushed": "2026-12-29T20:51:26Z",
+   "lang": "JavaScript",
+   "color": "#f1e05a"
+  },
   {
    "name": "civic311",
    "desc": "Independent municipal data integrity and closure verification framework",
@@ -1521,13 +1532,6 @@
    "pushed": "2026-12-25T05:54:21Z",
    "lang": "HTML",
    "color": "#e34c26"
-  },
-  {
-   "name": "vuln-triage",
-   "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-24T19:34:34Z",
-   "lang": "JavaScript",
-   "color": "#f1e05a"
   },
   {
    "name": "phish-header-analyzer",
@@ -1544,5 +1548,5 @@
    "color": "#e34c26"
   }
  ],
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }
