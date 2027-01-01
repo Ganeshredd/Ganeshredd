@@ -1513,13 +1513,17 @@
   [
    "2026-12-31",
    0
+  ],
+  [
+   "2027-01-01",
+   0
   ]
  ],
  "recent": [
   {
    "name": "vuln-triage",
    "desc": "Rank Nessus/Qualys/CSV scanner findings by real-world exploitation (CISA KEV + FIRST EPSS + CVSS). Browser app + zero-dependency Python CLI.",
-   "pushed": "2026-12-29T20:51:26Z",
+   "pushed": "2026-12-31T20:35:51Z",
    "lang": "JavaScript",
    "color": "#f1e05a"
   },
@@ -1552,5 +1556,5 @@
    "color": "#e34c26"
   }
  ],
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
